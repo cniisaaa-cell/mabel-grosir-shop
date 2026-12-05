@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mebel Grosir Shop — Pusat Mebel & Interior Grosir Jepara</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .font-display { font-family: 'Playfair Display', serif; }
+  </style>
+</head>
+<body class="bg-stone-50 text-stone-800 antialiased">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-lg bg-amber-800 text-white flex items-center justify-center font-display font-bold text-lg">M</div>
+        <div>
+          <span class="font-display font-bold text-lg text-stone-900 tracking-tight">Mebel Grosir Shop</span>
+          <span class="hidden sm:inline-block ml-2 text-xs px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-medium">B2B & Grosir</span>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-600">
+        <button onclick="switchView('landing')" class="hover:text-amber-800 transition">Beranda</button>
+        <button onclick="switchView('buyer')" class="hover:text-amber-800 transition">Katalog Pembeli</button>
+        <button onclick="switchView('seller')" class="hover:text-amber-800 transition">Dashboard Penjual</button>
+      </nav>
+
+      <div class="flex items-center gap-2.5" id="nav-auth-area">
+        <button onclick="openAuthModal('login')" class="px-3.5 py-1.5 text-sm font-medium text-stone-700 hover:text-amber-800">Masuk</button>
+        <button onclick="openAuthModal('register')" class="px-4 py-1.5 text-sm font-medium rounded-lg bg-amber-800 text-white hover:bg-amber-900 transition">Daftar Akun</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- VIEW 1: LANDING PAGE -->
+  <main id="view-landing">
+    <section class="relative overflow-hidden bg-stone-900 text-white">
+      <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1600&q=80" alt="Interior Sofa dan Mebel Kayu" class="absolute inset-0 w-full h-full object-cover opacity-35" />
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
+        <div class="max-w-2xl">
+          <span class="inline-block px-3 py-1 rounded-full bg-amber-700/80 text-amber-100 text-xs font-semibold tracking-wide uppercase mb-4">Platform Grosir Mebel Terpercaya</span>
+          <h1 class="font-display text-4xl sm:text-5xl font-bold leading-tight mb-5">Suplai Mebel Kayu, Sofa & Rak Langsung dari Pengrajin</h1>
+          <p class="text-stone-200 text-base sm:text-lg leading-relaxed mb-8">Hubungkan toko mebel, proyek interior, dan reseller dengan produsen kayu jati, mahoni, trembesi, sofa ruang tamu, bantal dekorasi, hingga rak kayu minimalis.</p>
+          <div class="flex flex-wrap gap-3">
+            <button onclick="enterRole('buyer')" class="px-6 py-3 rounded-xl bg-amber-700 hover:bg-amber-600 text-white font-semibold text-sm transition shadow-lg">Masuk sebagai Pembeli</button>
+            <button onclick="enterRole('seller')" class="px-6 py-3 rounded-xl bg-white text-stone-900 hover:bg-stone-100 font-semibold text-sm transition shadow-lg">Masuk sebagai Penjual</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+          <h3 class="font-bold text-lg text-stone-900 mb-2">Ragam Kayu & Interior</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">Tersedia mebel kayu jati, mahoni, sungkai, pinus, kursi makan, set sofa modern, bantal sofa, hingga rak kayu serbaguna.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+          <h3 class="font-bold text-lg text-stone-900 mb-2">Voucher Grosir & Ekspedisi Kargo</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">Gunakan kode voucher potongan harga grosir dan pilih ekspedisi truk kargo khusus mebel ke seluruh Indonesia.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+          <h3 class="font-bold text-lg text-stone-900 mb-2">Pencairan Dana Penjual Cepat</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">Penjual dapat mengunggah katalog stok grosir dan menarik saldo penjualan langsung ke rekening bank terdaftar.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- VIEW 2: BUYER PORTAL -->
+  <section id="view-buyer" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 pb-6 border-b border-stone-200">
+      <div>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-stone-900">Katalog Belanja Grosir</h2>
+        <p class="text-sm text-stone-600 mt-1">Pilih kategori furnitur dan atur profil pengiriman Anda.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <button onclick="openProfileModal()" class="px-4 py-2 rounded-lg border border-stone-300 bg-white text-sm font-medium hover:bg-stone-50">Profil Pembeli</button>
+        <button onclick="openCartModal()" class="px-4 py-2 rounded-lg bg-amber-800 text-white text-sm font-medium hover:bg-amber-900">Keranjang (<span id="cart-count">0</span>)</button>
+      </div>
+    </div>
+
+    <!-- Filter Kategori -->
+    <div class="flex flex-wrap gap-2 mb-6" id="category-filters">
+      <button onclick="filterCategory('Semua')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-amber-800 text-white">Semua</button>
+      <button onclick="filterCategory('Kayu Jati & Mahoni')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-stone-300 text-stone-700">Kayu Jati & Mahoni</button>
+      <button onclick="filterCategory('Kursi & Sofa')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-stone-300 text-stone-700">Kursi & Sofa</button>
+      <button onclick="filterCategory('Bantal & Rak Kayu')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-stone-300 text-stone-700">Bantal & Rak Kayu</button>
+    </div>
+
+    <!-- Grid Produk -->
+    <div id="product-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- VIEW 3: SELLER PORTAL -->
+  <section id="view-seller" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="grid lg:grid-cols-3 gap-8">
+      <!-- Saldo & Pencairan -->
+      <div class="lg:col-span-1 space-y-6">
+        <div class="bg-amber-900 text-white p-6 rounded-2xl shadow-sm">
+          <p class="text-xs uppercase tracking-wider text-amber-200">Saldo Penjualan Tersedia</p>
+          <p class="text-3xl font-bold mt-2" id="seller-balance">Rp 18.500.000</p>
+          <p class="text-xs text-amber-200 mt-1">Siap dicairkan ke rekening terdaftar</p>
+          <form onsubmit="withdrawFunds(event)" class="mt-5 space-y-3">
+            <input type="text" id="bank-name" placeholder="Nama Bank (mis. BCA / BRI)" required class="w-full px-3 py-2 rounded-lg text-stone-900 text-sm" />
+            <input type="text" id="bank-account" placeholder="Nomor Rekening" required class="w-full px-3 py-2 rounded-lg text-stone-900 text-sm" />
+            <input type="number" id="withdraw-amount" placeholder="Nominal Pencairan (Rp)" required class="w-full px-3 py-2 rounded-lg text-stone-900 text-sm" />
+            <button type="submit" class="w-full py-2.5 rounded-lg bg-white text-amber-950 font-semibold text-sm hover:bg-amber-100 transition">Ajukan Pencairan Dana</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Form Unggah Katalog -->
+      <div class="lg:col-span-2 bg-white p-6 sm:p-8 rounded-2xl border border-stone-200 shadow-sm">
+        <h2 class="font-display text-2xl font-bold text-stone-900 mb-1">Unggah Produk Grosir Baru</h2>
+        <p class="text-sm text-stone-600 mb-6">Tambahkan stok mebel kayu, sofa, bantal, atau rak ke etalase pembeli.</p>
+        <form onsubmit="addProduct(event)" class="grid sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Nama Produk</label>
+            <input type="text" id="prod-name" required placeholder="Contoh: Set Sofa L Minimalis Kayu Sungkai" class="w-full px-3.5 py-2 rounded-lg border border-stone-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Kategori</label>
+            <select id="prod-category" class="w-full px-3.5 py-2 rounded-lg border border-stone-300 text-sm">
+              <option value="Kayu Jati & Mahoni">Kayu Jati & Mahoni</option>
+              <option value="Kursi & Sofa">Kursi & Sofa</option>
+              <option value="Bantal & Rak Kayu">Bantal & Rak Kayu</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Jenis Kayu / Material</label>
+            <input type="text" id="prod-material" required placeholder="Jati / Mahoni / Pinus / Kain Linen" class="w-full px-3.5 py-2 rounded-lg border border-stone-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Harga Grosir (Rp)</label>
+            <input type="number" id="prod-price" required placeholder="2400000" class="w-full px-3.5 py-2 rounded-lg border border-stone-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Minimal Order (Unit)</label>
+            <input type="number" id="prod-min" required value="3" min="1" class="w-full px-3.5 py-2 rounded-lg border border-stone-300 text-sm" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-stone-700 mb-1">URL Foto Produk (Opsional)</label>
+            <input type="url" id="prod-img" placeholder="https://images.unsplash.com/..." class="w-full px-3.5 py-2 rounded-lg border border-stone-300 text-sm" />
+          </div>
+          <div class="sm:col-span-2">
+            <button type="submit" class="px-6 py-2.5 rounded-lg bg-amber-800 text-white font-semibold text-sm hover:bg-amber-900 transition">Publikasikan ke Katalog</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL AUTH (LOGIN & REGISTER OTP) -->
+  <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
+      <div class="flex justify-between items-center mb-4">
+        <h3 id="auth-title" class="font-display text-xl font-bold">Masuk Akun</h3>
+        <button onclick="closeModal('auth-modal')" class="text-stone-400 hover:text-stone-700 text-xl">&times;</button>
+      </div>
+      <form onsubmit="handleAuthSubmit(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Peran Akun</label>
+          <select id="auth-role" class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm">
+            <option value="buyer">Pembeli Grosir</option>
+            <option value="seller">Penjual / Pengrajin</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Email atau Nomor WhatsApp</label>
+          <input type="text" id="auth-contact" required placeholder="nama@email.com / 0812xxxx" class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm" />
+        </div>
+        <div id="otp-group" class="hidden">
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Kode Verifikasi OTP</label>
+          <div class="flex gap-2">
+            <input type="text" id="auth-otp" placeholder="Masukkan 6 digit OTP" class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm" />
+            <button type="button" onclick="sendOtp()" class="px-3 py-2 rounded-lg bg-stone-200 text-xs font-semibold hover:bg-stone-300 whitespace-nowrap">Kirim OTP</button>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Kata Sandi</label>
+          <input type="password" id="auth-pass" required placeholder="••••••••" class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-lg bg-amber-800 text-white font-semibold text-sm hover:bg-amber-900">Lanjutkan</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL PROFIL PEMBELI -->
+  <div id="profile-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="font-display text-xl font-bold">Profil Pembeli</h3>
+        <button onclick="closeModal('profile-modal')" class="text-stone-400 hover:text-stone-700 text-xl">&times;</button>
+      </div>
+      <form onsubmit="saveProfile(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Nama Lengkap / Toko</label>
+          <input type="text" id="prof-name" value="Toko Mebel Sejahtera" class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Email</label>
+          <input type="email" id="prof-email" value="pembeli@mebelgrosir.id" class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Nomor WhatsApp</label>
+          <input type="text" id="prof-wa" value="081234567890" class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-lg bg-amber-800 text-white font-semibold text-sm">Simpan Perubahan</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL KERANJANG & CHECKOUT -->
+  <div id="cart-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="font-display text-xl font-bold">Checkout Grosir</h3>
+        <button onclick="closeModal('cart-modal')" class="text-stone-400 hover:text-stone-700 text-xl">&times;</button>
+      </div>
+      <div id="cart-items" class="space-y-2 mb-4 text-sm"></div>
+      <div class="space-y-3 border-t border-stone-200 pt-4 text-sm">
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Voucher Diskon (Coba: GROSIR10)</label>
+          <div class="flex gap-2">
+            <input type="text" id="voucher-input" placeholder="Masukkan kode voucher" class="w-full px-3 py-1.5 rounded-lg border border-stone-300" />
+            <button type="button" onclick="applyVoucher()" class="px-3 py-1.5 rounded-lg bg-stone-800 text-white text-xs font-semibold">Pakai</button>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Pilihan Ekspedisi Kargo</label>
+          <select id="shipping-select" onchange="renderCart()" class="w-full px-3 py-2 rounded-lg border border-stone-300">
+            <option value="250000">Truk Kargo Jawa-Bali (Rp 250.000)</option>
+            <option value="550000">Kontainer Lintas Pulau (Rp 550.000)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Metode Pembayaran</label>
+          <select id="payment-select" class="w-full px-3 py-2 rounded-lg border border-stone-300">
+            <option>Transfer Virtual Account (BCA / Mandiri / BRI)</option>
+            <option>DP 50% + Pelunasan Sebelum Kirim</option>
+          </select>
+        </div>
+        <div class="bg-stone-100 p-3 rounded-xl space-y-1">
+          <div class="flex justify-between"><span>Subtotal Produk:</span><span id="cart-subtotal">Rp 0</span></div>
+          <div class="flex justify-between text-emerald-700"><span>Diskon Voucher:</span><span id="cart-discount">- Rp 0</span></div>
+          <div class="flex justify-between"><span>Ongkir Ekspedisi:</span><span id="cart-shipping">Rp 250.000</span></div>
+          <div class="flex justify-between font-bold text-base pt-1 border-t border-stone-300"><span>Total Bayar:</span><span id="cart-total">Rp 0</span></div>
+        </div>
+        <button onclick="checkoutOrder()" class="w-full py-2.5 rounded-lg bg-amber-800 text-white font-semibold hover:bg-amber-900">Buat Pesanan Grosir</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const products = [
+      { id: 1, name: "Kursi Makan Kayu Jati Solid", category: "Kayu Jati & Mahoni", material: "Kayu Jati Perhutani", price: 850000, minOrder: 4, img: "https://images.unsplash.com/photo-1592078615290-033ee584e267?auto=format&fit=crop&w=800&q=80" },
+      { id: 2, name: "Sofa Ruang Tamu 3 Seater Scandinavian", category: "Kursi & Sofa", material: "Rangka Mahoni & Kain Linen", price: 3200000, minOrder: 2, img: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80" },
+      { id: 3, name: "Rak Buku & Pajangan Kayu Pinus", category: "Bantal & Rak Kayu", material: "Kayu Pinus & Sungkai", price: 650000, minOrder: 5, img: "https://images.unsplash.com/photo-1594620302200-9a762244a156?auto=format&fit=crop&w=800&q=80" },
+      { id: 4, name: "Paket 10 Bantal Sofa Dekorasi Premium", category: "Bantal & Rak Kayu", material: "Katun Tenun & Silikon", price: 450000, minOrder: 2, img: "https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=800&q=80" },
+      { id: 5, name: "Meja Konsol Kayu Mahoni Klasik", category: "Kayu Jati & Mahoni", material: "Kayu Mahoni Oven", price: 1450000, minOrder: 2, img: "https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?auto=format&fit=crop&w=800&q=80" },
+      { id: 6, name: "Armchair Lounge Kayu & Kulit Sintetis", category: "Kursi & Sofa", material: "Kayu Jati & Oscar", price: 1750000, minOrder: 3, img: "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=800&q=80" }
+    ];
+
+    let cart = [];
+    let discountRate = 0;
+    let sellerBalance = 18500000;
+    let activeCategory = 'Semua';
+
+    const formatRp = (n) => 'Rp ' + n.toLocaleString('id-ID');
+
+    function switchView(view) {
+      ['landing', 'buyer', 'seller'].forEach(v => document.getElementById('view-' + v).classList.add('hidden'));
+      document.getElementById('view-' + view).classList.remove('hidden');
+      if (view === 'buyer') renderProducts();
+    }
+
+    function enterRole(role) {
+      openAuthModal('login');
+      document.getElementById('auth-role').value = role;
+    }
+
+    function openAuthModal(mode) {
+      document.getElementById('auth-title').textContent = mode === 'register' ? 'Daftar Akun Baru' : 'Masuk Akun';
+      document.getElementById('otp-group').classList.toggle('hidden', mode !== 'register');
+      document.getElementById('auth-modal').classList.remove('hidden');
+    }
+
+    function sendOtp() {
+      alert('Kode OTP simulasi terkirim: 482910');
+      document.getElementById('auth-otp').value = '482910';
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const role = document.getElementById('auth-role').value;
+      const contact = document.getElementById('auth-contact').value;
+      document.getElementById('nav-auth-area').innerHTML = `<span class="text-xs font-medium text-stone-600 hidden sm:inline">${contact}</span><button onclick="switchView('landing')" class="px-3 py-1.5 rounded-lg border border-stone-300 text-xs font-semibold">Keluar</button>`;
+      closeModal('auth-modal');
+      switchView(role);
+    }
+
+    function filterCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        const active = btn.textContent === cat;
+        btn.className = active
+          ? 'cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-amber-800 text-white'
+          : 'cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-stone-300 text-stone-700';
+      });
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      const filtered = activeCategory === 'Semua' ? products : products.filter(p => p.category === activeCategory);
+      grid.innerHTML = filtered.map(p => `
+        <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm flex flex-col">
+          <img src="${p.img}" alt="${p.name}" class="h-48 w-full object-cover" />
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-semibold text-amber-800">${p.category} • ${p.material}</span>
+              <h3 class="font-bold text-base text-stone-900 mt-1">${p.name}</h3>
+              <p class="text-xs text-stone-500 mt-1">Minimal pembelian: ${p.minOrder} unit</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between">
+              <span class="font-bold text-stone-900">${formatRp(p.price)}</span>
+              <button onclick="addToCart(${p.id})" class="px-3.5 py-1.5 rounded-lg bg-amber-800 text-white text-xs font-semibold hover:bg-amber-900">+ Keranjang</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addToCart(id) {
+      const item = products.find(p => p.id === id);
+      const existing = cart.find(c => c.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ ...item, qty: item.minOrder });
+      document.getElementById('cart-count').textContent = cart.reduce((s, i) => s + i.qty, 0);
+      alert(`${item.name} (${item.minOrder} unit) ditambahkan ke keranjang.`);
+    }
+
+    function openCartModal() {
+      renderCart();
+      document.getElementById('cart-modal').classList.remove('hidden');
+    }
+
+    function applyVoucher() {
+      const code = document.getElementById('voucher-input').value.trim().toUpperCase();
+      if (code === 'GROSIR10') {
+        discountRate = 0.1;
+        alert('Voucher GROSIR10 berhasil diterapkan (Diskon 10%).');
+      } else {
+        discountRate = 0;
+        alert('Kode voucher tidak valid. Coba: GROSIR10');
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      const box = document.getElementById('cart-items');
+      if (!cart.length) {
+        box.innerHTML = '<p class="text-stone-500">Keranjang masih kosong.</p>';
+      } else {
+        box.innerHTML = cart.map(i => `<div class="flex justify-between py-1 border-b border-stone-100"><span>${i.name} (${i.qty}x)</span><span class="font-medium">${formatRp(i.price * i.qty)}</span></div>`).join('');
+      }
+      const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const disc = Math.round(sub * discountRate);
+      const ship = cart.length ? parseInt(document.getElementById('shipping-select').value, 10) : 0;
+      document.getElementById('cart-subtotal').textContent = formatRp(sub);
+      document.getElementById('cart-discount').textContent = '- ' + formatRp(disc);
+      document.getElementById('cart-shipping').textContent = formatRp(ship);
+      document.getElementById('cart-total').textContent = formatRp(sub - disc + ship);
+    }
+
+    function checkoutOrder() {
+      if (!cart.length) return alert('Keranjang masih kosong.');
+      alert('Pesanan grosir berhasil dibuat! Silakan selesaikan pembayaran sesuai instruksi.');
+      cart = [];
+      document.getElementById('cart-count').textContent = '0';
+      closeModal('cart-modal');
+    }
+
+    function addProduct(e) {
+      e.preventDefault();
+      products.unshift({
+        id: Date.now(),
+        name: document.getElementById('prod-name').value,
+        category: document.getElementById('prod-category').value,
+        material: document.getElementById('prod-material').value,
+        price: parseInt(document.getElementById('prod-price').value, 10),
+        minOrder: parseInt(document.getElementById('prod-min').value, 10),
+        img: document.getElementById('prod-img').value || "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80"
+      });
+      e.target.reset();
+      alert('Produk berhasil ditambahkan ke katalog pembeli!');
+      switchView('buyer');
+    }
+
+    function withdrawFunds(e) {
+      e.preventDefault();
+      const amount = parseInt(document.getElementById('withdraw-amount').value, 10);
+      if (amount > sellerBalance || amount <= 0) return alert('Nominal pencairan tidak valid atau melebihi saldo.');
+      sellerBalance -= amount;
+      document.getElementById('seller-balance').textContent = formatRp(sellerBalance);
+      e.target.reset();
+      alert('Permintaan pencairan dana berhasil diproses ke rekening tujuan.');
+    }
+
+    function openProfileModal() { document.getElementById('profile-modal').classList.remove('hidden'); }
+    function saveProfile(e) { e.preventDefault(); alert('Profil pembeli berhasil diperbarui.'); closeModal('profile-modal'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+  </script>
+</body>
+</html>

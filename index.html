@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Mebel Grosir Shop — Jepara B2B &amp; Retail</title>
+<title>Mebel Grosir Shop — Sentra Mebel Jati &amp; Mahoni Jepara</title>
 <style>
   :root {
     --wood-dark: #3b2314;
@@ -25,15 +25,58 @@
   .app { width: 100%; max-width: 430px; min-height: 100vh; background: #faf8f6; box-shadow: 0 0 28px rgba(0,0,0,0.12); display: flex; flex-direction: column; position: relative; }
   .hidden { display: none !important; }
 
-  /* LOGIN SCREEN */
-  .login-screen { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 26px 20px; background: linear-gradient(160deg, #3b2314 0%, #6f4225 55%, #b86228 100%); color: #fff; }
-  .brand-hero { text-align: center; margin-top: 10px; }
-  .brand-logo { width: 64px; height: 64px; border-radius: 18px; background: rgba(255,255,255,0.16); backdrop-filter: blur(6px); display: inline-flex; align-items: center; justify-content: center; font-size: 30px; margin-bottom: 10px; border: 1px solid rgba(255,255,255,0.28); }
-  .brand-hero h1 { font-size: 22px; font-weight: 800; letter-spacing: 0.3px; }
-  .brand-hero p { font-size: 12.5px; opacity: 0.88; margin-top: 4px; }
+  /* 0. LANDING PAGE */
+  .landing-screen { flex: 1; display: flex; flex-direction: column; background: #faf8f6; }
+  .land-nav { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; background: #fff; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 25; }
+  .land-brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 15px; color: var(--wood-dark); }
+  .land-brand-ico { width: 34px; height: 34px; border-radius: 9px; background: var(--wood-primary); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 17px; overflow: hidden; flex-shrink: 0; }
+  .land-brand-ico img, .brand-logo img { width: 100%; height: 100%; object-fit: cover; }
+  .land-nav-btn { background: var(--wood-accent); color: #fff; border: none; padding: 7px 14px; border-radius: 9px; font-size: 12px; font-weight: 700; cursor: pointer; }
 
-  .login-card { background: #fff; color: var(--text); border-radius: 20px; padding: 20px; box-shadow: 0 14px 32px rgba(0,0,0,0.22); margin: 18px 0; }
-  .role-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: #f2ece6; padding: 5px; border-radius: 12px; margin-bottom: 16px; }
+  .hero-section { background: linear-gradient(155deg, #2e1a0e 0%, #5e361c 58%, #b86228 100%); color: #fff; padding: 28px 20px 30px; border-radius: 0 0 26px 26px; }
+  .hero-badge { display: inline-block; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28); padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; margin-bottom: 12px; }
+  .hero-section h1 { font-size: 24px; font-weight: 800; line-height: 1.25; margin-bottom: 10px; }
+  .hero-section p { font-size: 13px; opacity: 0.9; line-height: 1.5; margin-bottom: 18px; }
+  .hero-cta-group { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .btn-hero-buyer { background: #fff; color: var(--wood-dark); border: none; padding: 12px 10px; border-radius: 12px; font-size: 12.5px; font-weight: 800; cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,0.18); }
+  .btn-hero-seller { background: rgba(20,54,45,0.88); color: #fff; border: 1px solid rgba(255,255,255,0.35); padding: 12px 10px; border-radius: 12px; font-size: 12.5px; font-weight: 800; cursor: pointer; }
+
+  .land-body { padding: 18px 18px 28px; display: flex; flex-direction: column; gap: 16px; }
+  .land-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .metric-box { background: #fff; border: 1px solid var(--border); border-radius: 13px; padding: 11px 8px; text-align: center; }
+  .metric-box strong { display: block; font-size: 15px; color: var(--wood-accent); font-weight: 800; }
+  .metric-box span { font-size: 10.5px; color: var(--muted); }
+
+  .sec-title { font-size: 14.5px; font-weight: 800; color: var(--wood-dark); margin-bottom: 8px; }
+  .feat-list { display: flex; flex-direction: column; gap: 9px; }
+  .feat-item { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 12px; display: flex; gap: 11px; align-items: flex-start; }
+  .feat-ico { width: 38px; height: 38px; border-radius: 10px; background: var(--wood-soft); display: flex; align-items: center; justify-content: center; font-size: 19px; flex-shrink: 0; }
+  .feat-item h4 { font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+  .feat-item p { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+
+  .preview-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+  .prev-card { background: #fff; border: 1px solid var(--border); border-radius: 13px; padding: 10px; text-align: center; }
+  .prev-card .em { height: 74px; border-radius: 10px; background: #f3ece4; display: flex; align-items: center; justify-content: center; font-size: 32px; margin-bottom: 6px; overflow: hidden; }
+  .prev-card .em img { width: 100%; height: 100%; object-fit: cover; }
+  .prev-card .nm { font-size: 12px; font-weight: 700; }
+  .prev-card .pr { font-size: 11px; color: var(--wood-accent); font-weight: 700; margin-top: 2px; }
+
+  .cta-bottom-box { background: var(--wood-soft); border: 1px solid #e0d2c3; border-radius: 16px; padding: 16px; text-align: center; }
+  .cta-bottom-box h3 { font-size: 15px; color: var(--wood-dark); margin-bottom: 5px; }
+  .cta-bottom-box p { font-size: 12px; color: var(--muted); margin-bottom: 12px; line-height: 1.4; }
+  .land-footer { text-align: center; font-size: 11px; color: var(--muted); padding: 14px; border-top: 1px solid var(--border); background: #fff; }
+
+  /* 1. LOGIN SCREEN */
+  .login-screen { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 20px 20px 24px; background: linear-gradient(160deg, #3b2314 0%, #6f4225 55%, #b86228 100%); color: #fff; }
+  .login-top-row { display: flex; justify-content: flex-start; }
+  .back-land-btn { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3); color: #fff; padding: 6px 11px; border-radius: 9px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+  .brand-hero { text-align: center; margin-top: 6px; }
+  .brand-logo { width: 60px; height: 60px; border-radius: 16px; background: rgba(255,255,255,0.16); backdrop-filter: blur(6px); display: inline-flex; align-items: center; justify-content: center; font-size: 28px; margin-bottom: 8px; border: 1px solid rgba(255,255,255,0.28); overflow: hidden; }
+  .brand-hero h1 { font-size: 21px; font-weight: 800; letter-spacing: 0.3px; }
+  .brand-hero p { font-size: 12px; opacity: 0.88; margin-top: 3px; }
+
+  .login-card { background: #fff; color: var(--text); border-radius: 20px; padding: 20px; box-shadow: 0 14px 32px rgba(0,0,0,0.22); margin: 14px 0; }
+  .role-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: #f2ece6; padding: 5px; border-radius: 12px; margin-bottom: 14px; }
   .role-btn { border: none; padding: 10px 8px; border-radius: 9px; font-size: 12.5px; font-weight: 700; cursor: pointer; background: transparent; color: var(--muted); transition: 0.2s; }
   .role-btn.active-buyer { background: var(--wood-primary); color: #fff; box-shadow: 0 3px 8px rgba(111,66,37,0.3); }
   .role-btn.active-seller { background: var(--seller-primary); color: #fff; box-shadow: 0 3px 8px rgba(31,92,75,0.3); }
@@ -42,7 +85,7 @@
   .role-desc.buyer { background: var(--wood-soft); color: var(--wood-dark); border-left: 3px solid var(--wood-accent); }
   .role-desc.seller { background: var(--seller-soft); color: var(--seller-dark); border-left: 3px solid var(--seller-accent); }
 
-  .field { margin-bottom: 12px; }
+  .field { margin-bottom: 11px; }
   .field label { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
   .input-wrap { position: relative; display: flex; align-items: center; }
   .input-wrap input { width: 100%; padding: 11px 12px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 13.5px; outline: none; transition: 0.2s; }
@@ -59,15 +102,19 @@
   .login-footer { text-align: center; font-size: 11px; opacity: 0.85; }
 
   /* TOPBAR */
-  .topbar { padding: 14px 16px; color: #fff; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 20; }
+  .topbar { padding: 12px 16px; color: #fff; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 20; gap: 10px; }
   .topbar.buyer-theme { background: linear-gradient(135deg, #3b2314, #6f4225); }
   .topbar.seller-theme { background: linear-gradient(135deg, #14362d, #1f5c4b); }
-  .topbar-title h2 { font-size: 15.5px; font-weight: 800; }
-  .topbar-title span { font-size: 11px; opacity: 0.85; display: block; }
-  .logout-btn { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3); color: #fff; padding: 6px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+  .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .topbar-avatar { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.2); border: 1.5px solid rgba(255,255,255,0.45); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; color: #fff; overflow: hidden; flex-shrink: 0; cursor: pointer; }
+  .topbar-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .topbar-title { min-width: 0; }
+  .topbar-title h2 { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .topbar-title span { font-size: 11px; opacity: 0.88; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .logout-btn { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3); color: #fff; padding: 6px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
 
   /* CONTENT AREA */
-  .content { flex: 1; padding: 14px 14px 82px; overflow-y: auto; }
+  .content { flex: 1; padding: 14px 14px 86px; overflow-y: auto; }
   .banner { border-radius: 14px; padding: 14px; color: #fff; margin-bottom: 14px; position: relative; overflow: hidden; }
   .banner.buyer { background: linear-gradient(120deg, #c86d2d, #8c4619); }
   .banner.seller { background: linear-gradient(120deg, #2c8c72, #184e40); }
@@ -83,8 +130,9 @@
   /* PRODUCT GRID */
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .p-card { background: #fff; border-radius: 14px; border: 1px solid var(--border); overflow: hidden; display: flex; flex-direction: column; }
-  .p-thumb { height: 105px; background: #f3ece4; display: flex; align-items: center; justify-content: center; font-size: 42px; position: relative; }
-  .grosir-tag { position: absolute; top: 7px; left: 7px; background: #d9480f; color: #fff; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 6px; }
+  .p-thumb { height: 108px; background: #f3ece4; display: flex; align-items: center; justify-content: center; font-size: 42px; position: relative; overflow: hidden; }
+  .p-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .grosir-tag { position: absolute; top: 7px; left: 7px; background: #d9480f; color: #fff; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 6px; z-index: 2; }
   .p-body { padding: 10px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
   .p-cat { font-size: 10px; color: var(--muted); font-weight: 700; text-transform: uppercase; }
   .p-name { font-size: 13px; font-weight: 700; margin: 3px 0 5px; line-height: 1.3; }
@@ -96,7 +144,7 @@
   .btn-add { background: var(--wood-primary); color: #fff; }
   .btn-detail { background: var(--wood-soft); color: var(--wood-dark); }
 
-  /* CART & ORDERS */
+  /* CART, CHECKOUT & ORDERS */
   .card-box { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
   .row-between { display: flex; justify-content: space-between; align-items: center; }
   .qty-ctrl { display: flex; align-items: center; gap: 8px; }
@@ -105,38 +153,155 @@
   .st-wait { background: #fff3bf; color: #b07200; }
   .st-proc { background: #d0ebff; color: #1864ab; }
   .st-ship { background: #d3f9d8; color: #2b8a3e; }
+  .st-done { background: #e6fcf5; color: #087f5b; }
+  .sec-sub { font-size: 12.5px; font-weight: 800; color: var(--wood-dark); margin: 10px 0 6px; }
+  .sec-sub.seller { color: var(--seller-dark); }
 
-  /* SELLER DASHBOARD */
-  .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+  /* BUYER & SELLER PROFILE */
+  .profile-hero { color: #fff; border-radius: 16px; padding: 18px 16px; text-align: center; margin-bottom: 12px; }
+  .profile-hero.buyer-hero { background: linear-gradient(145deg, #3b2314, #6f4225); }
+  .profile-hero.seller-hero { background: linear-gradient(145deg, #14362d, #1f5c4b); }
+  .avatar-wrap { position: relative; width: 84px; height: 84px; margin: 0 auto 10px; }
+  .avatar-circle { width: 84px; height: 84px; border-radius: 50%; background: rgba(255,255,255,0.2); border: 3px solid rgba(255,255,255,0.65); display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 800; color: #fff; overflow: hidden; }
+  .avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
+  .avatar-edit-btn { position: absolute; right: -2px; bottom: -2px; color: #fff; border: 2px solid #fff; border-radius: 99px; padding: 4px 8px; font-size: 10.5px; font-weight: 800; cursor: pointer; box-shadow: 0 3px 8px rgba(0,0,0,0.25); }
+  .avatar-edit-btn.buyer-btn { background: var(--wood-accent); }
+  .avatar-edit-btn.seller-btn { background: var(--seller-accent); }
+  .profile-hero h3 { font-size: 16.5px; font-weight: 800; }
+  .profile-hero p { font-size: 12px; opacity: 0.9; margin-top: 3px; }
+  .profile-meta-pills { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .meta-pill { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.25); padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 600; }
+  .profile-input, .profile-textarea, .profile-select { width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 13px; background: #fff; outline: none; }
+  .profile-input:focus, .profile-textarea:focus, .profile-select:focus { border-color: var(--wood-accent); }
+  .seller-field input:focus, .seller-field textarea:focus, .seller-field select:focus { border-color: var(--seller-accent) !important; }
+  .profile-textarea { min-height: 68px; resize: vertical; font-family: inherit; }
+  .hint-text { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+  /* SELLER DASHBOARD & PAYOUT */
+  .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
   .stat-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 10px 8px; text-align: center; }
-  .stat-card .num { font-size: 15px; font-weight: 800; color: var(--seller-primary); }
+  .stat-card .num { font-size: 14.5px; font-weight: 800; color: var(--seller-primary); }
   .stat-card .lbl { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+  .payout-banner { background: var(--seller-soft); border: 1px solid #b7e4d6; border-radius: 14px; padding: 12px; margin-bottom: 12px; }
   .form-inline input, .form-inline select { width: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: 9px; font-size: 12.5px; margin-bottom: 8px; }
+  .upload-box { border: 1.5px dashed var(--seller-accent); background: var(--seller-soft); border-radius: 10px; padding: 9px 10px; margin-bottom: 10px; }
+  .upload-box label { display: block; font-size: 11.5px; font-weight: 700; color: var(--seller-dark); margin-bottom: 4px; }
+  .upload-box input[type="file"] { font-size: 11.5px; width: 100%; margin-bottom: 0; }
+  .thumb-mini { width: 46px; height: 46px; border-radius: 9px; background: #f3ece4; display: flex; align-items: center; justify-content: center; font-size: 22px; overflow: hidden; flex-shrink: 0; }
+  .thumb-mini img { width: 100%; height: 100%; object-fit: cover; }
+  .btn-outline-seller { font-size: 11px; padding: 4px 8px; border-radius: 7px; border: 1px solid var(--seller-primary); background: #fff; color: var(--seller-primary); font-weight: 700; cursor: pointer; }
 
   /* BOTTOM NAV */
   .bottom-nav { position: fixed; bottom: 0; width: 100%; max-width: 430px; background: #fff; border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 4px; z-index: 30; }
-  .nav-item { background: none; border: none; display: flex; flex-direction: column; align-items: center; font-size: 11px; font-weight: 600; color: var(--muted); cursor: pointer; position: relative; padding: 2px 10px; }
+  .nav-item { background: none; border: none; display: flex; flex-direction: column; align-items: center; font-size: 11px; font-weight: 600; color: var(--muted); cursor: pointer; position: relative; padding: 2px 8px; }
   .nav-item span.ico { font-size: 18px; margin-bottom: 2px; }
   .nav-item.active-buyer { color: var(--wood-accent); font-weight: 800; }
   .nav-item.active-seller { color: var(--seller-primary); font-weight: 800; }
-  .pill-count { position: absolute; top: -2px; right: 4px; background: #e03131; color: #fff; font-size: 9.5px; font-weight: 800; padding: 1px 5px; border-radius: 99px; }
+  .pill-count { position: absolute; top: -2px; right: 2px; background: #e03131; color: #fff; font-size: 9.5px; font-weight: 800; padding: 1px 5px; border-radius: 99px; }
 
   /* MODAL */
   .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: flex; align-items: flex-end; justify-content: center; z-index: 50; }
   .modal-sheet { width: 100%; max-width: 430px; background: #fff; border-radius: 20px 20px 0 0; padding: 18px; max-height: 85vh; overflow-y: auto; }
-  .toast { position: fixed; top: 68px; left: 50%; transform: translateX(-50%); background: #212529; color: #fff; padding: 9px 16px; border-radius: 99px; font-size: 12px; font-weight: 600; z-index: 60; box-shadow: 0 6px 16px rgba(0,0,0,0.2); }
+  .toast { position: fixed; top: 68px; left: 50%; transform: translateX(-50%); background: #212529; color: #fff; padding: 9px 16px; border-radius: 99px; font-size: 12px; font-weight: 600; z-index: 60; box-shadow: 0 6px 16px rgba(0,0,0,0.2); white-space: nowrap; }
 </style>
 </head>
 <body>
 <div class="app">
   <div id="toast" class="toast hidden"></div>
+  <input id="quickReplaceFileInput" type="file" accept="image/*" class="hidden" onchange="handleQuickReplaceFile(event)" />
+  <input id="buyerAvatarFileInput" type="file" accept="image/*" class="hidden" onchange="handleBuyerAvatarUpload(event)" />
+  <input id="sellerAvatarFileInput" type="file" accept="image/*" class="hidden" onchange="handleSellerAvatarUpload(event)" />
+
+  <!-- 0. LANDING PAGE UTAMA -->
+  <section id="landingScreen" class="landing-screen">
+    <header class="land-nav">
+      <div class="land-brand">
+        <div id="landLogoBox" class="land-brand-ico">🪑</div>
+        <span id="landBrandName">Mebel Grosir Shop</span>
+      </div>
+      <button class="land-nav-btn" onclick="goToLogin('buyer')">Masuk / Login</button>
+    </header>
+
+    <div class="hero-section">
+      <span class="hero-badge">✦ Sentra Industri Mebel Jepara</span>
+      <h1>Belanja &amp; Kelola Grosir Mebel Langsung dari Pengrajin</h1>
+      <p>Platform B2B &amp; retail mebel kayu jati perhutani. Dapatkan harga partai otomatis untuk proyek kafe, hotel, dan reseller seluruh Indonesia.</p>
+      <div class="hero-cta-group">
+        <button class="btn-hero-buyer" onclick="goToLogin('buyer')">🛍️ Masuk Pembeli</button>
+        <button class="btn-hero-seller" onclick="goToLogin('seller')">🏪 Masuk Penjual</button>
+      </div>
+    </div>
+
+    <div class="land-body">
+      <div class="land-metrics">
+        <div class="metric-box">
+          <strong>-15%</strong>
+          <span>Diskon ≥ 3 Unit</span>
+        </div>
+        <div class="metric-box">
+          <strong>Jati Grade A</strong>
+          <span>Kayu Perhutani</span>
+        </div>
+        <div class="metric-box">
+          <strong>2 POV</strong>
+          <span>Pembeli &amp; Toko</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="sec-title">Kenapa Mebel Grosir Shop?</div>
+        <div class="feat-list">
+          <div class="feat-item">
+            <div class="feat-ico">🏷️</div>
+            <div>
+              <h4>Harga Grosir &amp; Voucher Toko</h4>
+              <p>Diskon grosir otomatis ≥ 3 unit ditambah pilihan voucher diskon toko dan pilihan ekspedisi mebel.</p>
+            </div>
+          </div>
+          <div class="feat-item">
+            <div class="feat-ico">💳</div>
+            <div>
+              <h4>Metode Pembayaran Fleksibel</h4>
+              <p>Pilih transfer bank, VA/QRIS grosir, atau termin DP proyek sesuai kebutuhan transaksi.</p>
+            </div>
+          </div>
+          <div class="feat-item">
+            <div class="feat-ico">💰</div>
+            <div>
+              <h4>Seller Centre &amp; Pencairan Dana</h4>
+              <p>Penjual mengatur voucher diskon, opsi ekspedisi, upload foto katalog, serta mencairkan dana pesanan selesai.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="sec-title">Koleksi Unggulan Jepara</div>
+        <div class="preview-strip" id="landPreviewStrip"></div>
+      </div>
+
+      <div class="cta-bottom-box">
+        <h3>Siap Mencoba Prototipe?</h3>
+        <p>Pilih masuk sebagai Pembeli untuk simulasi checkout &amp; voucher, atau Penjual untuk kelola diskon, ekspedisi &amp; pencairan dana.</p>
+        <button class="btn-primary btn-buyer" onclick="goToLogin('buyer')">Mulai Sekarang →</button>
+      </div>
+    </div>
+
+    <footer class="land-footer">
+      <span id="landFooterBrand">Mebel Grosir Shop</span> • Tugas Prototipe DKV UNISNU Jepara — Choiriyatun Nisak
+    </footer>
+  </section>
 
   <!-- 1. HALAMAN LOGIN (GERBANG POV PEMBELI VS PENJUAL) -->
-  <section id="loginScreen" class="login-screen">
+  <section id="loginScreen" class="login-screen hidden">
+    <div class="login-top-row">
+      <button type="button" class="back-land-btn" onclick="backToLanding()">← Beranda</button>
+    </div>
+
     <div class="brand-hero">
-      <div class="brand-logo">🪑</div>
-      <h1>Mebel Grosir Shop</h1>
-      <p>Sentra Mebel Jati &amp; Mahoni Jepara • Retail &amp; Grosir</p>
+      <div id="loginLogoBox" class="brand-logo">🪑</div>
+      <h1 id="loginBrandTitle">Mebel Grosir Shop</h1>
+      <p>Pilih Peran &amp; Masukkan Akun untuk Masuk</p>
     </div>
 
     <div class="login-card">
@@ -146,13 +311,13 @@
       </div>
 
       <div id="roleDesc" class="role-desc buyer">
-        <strong>Mode Pembeli (Buyer App):</strong> Cari katalog mebel Jepara, hitung otomatis harga grosir per partai, dan lacak pengiriman truk ekspedisi.
+        <strong>Mode Pembeli (Buyer App):</strong> Pilih metode pembayaran, voucher diskon, dan ekspedisi saat checkout serta atur profil pembeli.
       </div>
 
       <div class="field">
         <label id="lblUsername">Email / Username Pembeli</label>
         <div class="input-wrap">
-          <input id="inpUser" type="text" placeholder="contoh: buyer@mebel.id" />
+          <input id="inpUser" type="text" placeholder="contoh: pembeli@mebel.id" />
         </div>
       </div>
 
@@ -178,9 +343,12 @@
   <!-- 2. APLIKASI UTAMA (BERUBAH SESUAI POV) -->
   <section id="mainApp" class="hidden" style="display:flex; flex-direction:column; min-height:100vh;">
     <header id="topbar" class="topbar buyer-theme">
-      <div class="topbar-title">
-        <h2 id="topTitle">Mebel Grosir Shop</h2>
-        <span id="topSub">Halo, Pembeli Grosir</span>
+      <div class="topbar-left">
+        <div id="topbarAvatar" class="topbar-avatar" onclick="handleTopAvatarClick()" title="Lihat Profil">CN</div>
+        <div class="topbar-title">
+          <h2 id="topTitle">Mebel Grosir Shop</h2>
+          <span id="topSub">Halo, Pembeli Grosir</span>
+        </div>
       </div>
       <button class="logout-btn" onclick="logout()">⇄ Ganti Akun</button>
     </header>
@@ -191,7 +359,7 @@
       <div id="bTabCatalog">
         <div class="banner buyer">
           <h3>Harga Pabrik Langsung dari Jepara</h3>
-          <p>Beli minimal <strong>3 unit</strong> langsung dapat potongan grosir hingga <strong>15%</strong> + packing palet aman.</p>
+          <p>Beli minimal <strong>3 unit</strong> langsung dapat potongan grosir <strong>15%</strong> + bisa pakai voucher diskon toko.</p>
         </div>
         <div class="search-box">
           <input id="searchInput" type="text" placeholder="Cari kursi tamu, meja makan, lemari..." oninput="renderCatalog()" />
@@ -200,31 +368,68 @@
         <div class="grid" id="productGrid"></div>
       </div>
 
-      <!-- TAB KERANJANG -->
+      <!-- TAB KERANJANG, VOUCHER, EKSPEDISI & PEMBAYARAN -->
       <div id="bTabCart" class="hidden">
-        <h3 style="font-size:15px; margin-bottom:10px;">🛒 Keranjang Belanja Grosir</h3>
+        <h3 style="font-size:15px; margin-bottom:10px;">🛒 Keranjang &amp; Checkout Grosir</h3>
         <div id="cartList"></div>
         <div id="cartSummary" class="card-box hidden">
+          <div style="background:var(--wood-soft); padding:9px 11px; border-radius:10px; margin-bottom:12px; font-size:12px; color:var(--wood-dark);">
+            <strong>Pemesan:</strong> <span id="cartBuyerNamePreview">Choiriyatun Nisak</span><br/>
+            <span style="font-size:11px; color:var(--muted);">WA: <span id="cartBuyerWaPreview">0812-3456-7890</span> • <a href="#" onclick="switchBuyerTab('profile'); return false;" style="color:var(--wood-accent); font-weight:700;">Ubah Profil</a></span>
+          </div>
+
           <div class="field">
             <label>Pilih Finishing Kayu</label>
-            <select id="finishSelect" style="width:100%; padding:9px; border-radius:9px; border:1px solid var(--border);">
+            <select id="finishSelect" class="profile-select" onchange="recalcCheckout()">
               <option value="Natural Jati Gloss">Natural Jati Gloss</option>
               <option value="Salak Brown Doff">Salak Brown Doff</option>
               <option value="Walnut Modern">Walnut Modern</option>
               <option value="Duco Putih Klasik">Duco Putih Klasik</option>
             </select>
           </div>
+
           <div class="field">
-            <label>Alamat Tujuan Ekspedisi Truk</label>
-            <input id="shipAddr" type="text" value="Jl. Pemuda No. 45, Semarang" style="width:100%; padding:9px; border-radius:9px; border:1px solid var(--border);" />
+            <label>🎟️ Pilih Voucher Diskon Toko</label>
+            <select id="voucherSelect" class="profile-select" onchange="recalcCheckout()"></select>
+            <div id="voucherHintText" class="hint-text"></div>
           </div>
+
+          <div class="field">
+            <label>🚚 Pilih Ekspedisi Pengiriman</label>
+            <select id="shippingSelect" class="profile-select" onchange="recalcCheckout()"></select>
+            <div id="shippingHintText" class="hint-text"></div>
+          </div>
+
+          <div class="field">
+            <label>Alamat Tujuan Pengiriman</label>
+            <input id="shipAddr" class="profile-input" type="text" value="Jl. Pemuda No. 45, Semarang" />
+          </div>
+
+          <div class="field">
+            <label>💳 Pilih Cara Pembayaran</label>
+            <select id="paymentSelect" class="profile-select">
+              <option value="Transfer Bank BCA / Mandiri (Verifikasi Otomatis)">Transfer Bank BCA / Mandiri (Verifikasi Otomatis)</option>
+              <option value="Virtual Account / QRIS Grosir">Virtual Account / QRIS Grosir</option>
+              <option value="DP 50% Produksi & Pelunasan Sebelum Kirim">DP 50% Produksi &amp; Pelunasan Sebelum Kirim</option>
+              <option value="COD / Bayar di Tempat (Area Terbatas)">COD / Bayar di Tempat (Area Terbatas)</option>
+            </select>
+          </div>
+
           <div class="row-between" style="font-size:12.5px; margin:6px 0;">
             <span>Subtotal Produk</span>
             <strong id="subTotalText">Rp 0</strong>
           </div>
-          <div class="row-between" style="font-size:12.5px; color:#2b8a3e; margin-bottom:6px;">
+          <div class="row-between" style="font-size:12.5px; color:#2b8a3e; margin-bottom:4px;">
             <span>Diskon Grosir (≥ 3 unit/item)</span>
             <strong id="discTotalText">- Rp 0</strong>
+          </div>
+          <div class="row-between" style="font-size:12.5px; color:#c86d2d; margin-bottom:4px;">
+            <span>Potongan Voucher Diskon</span>
+            <strong id="voucherTotalText">- Rp 0</strong>
+          </div>
+          <div class="row-between" style="font-size:12.5px; margin-bottom:8px;">
+            <span>Ongkos Kirim Ekspedisi</span>
+            <strong id="shipCostText">Rp 0</strong>
           </div>
           <div class="row-between" style="font-size:14.5px; border-top:1px dashed var(--border); padding-top:8px; margin-bottom:12px;">
             <span>Total Bayar</span>
@@ -234,43 +439,114 @@
         </div>
       </div>
 
-      <!-- TAB PESANAN PEMBELI -->
+      <!-- TAB PESANAN -->
       <div id="bTabOrders" class="hidden">
         <h3 style="font-size:15px; margin-bottom:10px;">📦 Pesanan Saya</h3>
         <div id="buyerOrderList"></div>
+      </div>
+
+      <!-- TAB PROFIL PEMBELI -->
+      <div id="bTabProfile" class="hidden">
+        <div class="profile-hero buyer-hero">
+          <div class="avatar-wrap">
+            <div id="buyerAvatarCircle" class="avatar-circle">CN</div>
+            <button type="button" class="avatar-edit-btn buyer-btn" onclick="triggerBuyerAvatarUpload()">📷 Foto</button>
+          </div>
+          <h3 id="profileDisplayName">Choiriyatun Nisak</h3>
+          <p id="profileDisplayEmail">pembeli@mebel.id</p>
+          <div class="profile-meta-pills">
+            <span class="meta-pill">📱 <span id="profileDisplayWa">0812-3456-7890</span></span>
+            <span class="meta-pill">🛍️ Akun Pembeli Grosir</span>
+          </div>
+        </div>
+
+        <div class="card-box">
+          <h3 style="font-size:14.5px; margin-bottom:12px; color:var(--wood-dark);">✏️ Pengaturan Profil Pembeli</h3>
+
+          <div class="field">
+            <label>Foto Profil</label>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <button type="button" class="btn-sm btn-detail" style="padding:9px 12px;" onclick="triggerBuyerAvatarUpload()">📷 Pilih / Ganti Foto Profil</button>
+              <button type="button" id="btnRemoveBuyerAvatar" class="btn-sm hidden" style="background:#ffe3e3; color:#c92a2a; padding:9px 10px;" onclick="removeBuyerAvatar()">Hapus Foto</button>
+            </div>
+            <div class="hint-text">Foto profil tampil di header aplikasi dan identitas akun pembeli.</div>
+          </div>
+
+          <div class="field">
+            <label>Nama Lengkap / Nama Usaha</label>
+            <input id="profNameInput" class="profile-input" type="text" placeholder="Masukkan nama lengkap atau nama toko" />
+          </div>
+
+          <div class="field">
+            <label>Alamat Email</label>
+            <input id="profEmailInput" class="profile-input" type="email" placeholder="contoh: nama@email.com" />
+          </div>
+
+          <div class="field">
+            <label>Nomor WhatsApp (WA)</label>
+            <input id="profWaInput" class="profile-input" type="tel" placeholder="contoh: 081234567890" />
+            <div class="hint-text">Digunakan penjual untuk konfirmasi pengiriman truk ekspedisi &amp; foto finishing.</div>
+          </div>
+
+          <button type="button" class="btn-primary btn-buyer" onclick="saveBuyerProfile()">Simpan Perubahan Profil</button>
+        </div>
       </div>
     </main>
 
     <!-- KONTEN POV PENJUAL (SELLER CENTRE) -->
     <main id="sellerView" class="content hidden">
-      <!-- TAB DASHBOARD TOKO -->
+      <!-- TAB PESANAN TOKO & PENCAIRAN DANA -->
       <div id="sTabDash">
         <div class="banner seller">
-          <h3>Seller Centre — Ukir Jaya Jepara</h3>
-          <p>Kelola pesanan grosir masuk, atur harga partai, dan perbarui stok katalog secara real-time.</p>
+          <h3 id="sellerBannerTitle">Seller Centre — Mebel Grosir Shop</h3>
+          <p id="sellerBannerDesc">Kelola pesanan masuk, penerimaan &amp; pencairan dana, voucher diskon, serta pilihan ekspedisi toko.</p>
         </div>
         <div class="stats-row">
           <div class="stat-card">
-            <div class="num" id="statRev">Rp 0</div>
-            <div class="lbl">Omzet Masuk</div>
+            <div class="num" id="statAvailablePayout">Rp 0</div>
+            <div class="lbl">Siap Dicairkan</div>
+          </div>
+          <div class="stat-card">
+            <div class="num" id="statWithdrawn">Rp 0</div>
+            <div class="lbl">Sudah Cair</div>
           </div>
           <div class="stat-card">
             <div class="num" id="statOrd">0</div>
             <div class="lbl">Total Order</div>
           </div>
-          <div class="stat-card">
-            <div class="num" id="statProd">0</div>
-            <div class="lbl">Produk Aktif</div>
+        </div>
+
+        <div class="payout-banner seller-field">
+          <div class="row-between" style="margin-bottom:6px;">
+            <strong style="font-size:13px; color:var(--seller-dark);">💰 Penerimaan &amp; Pencairan Uang</strong>
+            <span class="badge-status st-done" id="payoutRekBadge">BCA • 7820194450</span>
+          </div>
+          <div style="font-size:11.5px; color:var(--muted); margin-bottom:8px;">
+            Dana dari pesanan berstatus <strong>Selesai / Dikirim</strong> masuk ke saldo siap cair untuk ditarik ke rekening toko.
+          </div>
+          <div style="display:grid; grid-template-columns:1.25fr 1fr; gap:8px;">
+            <select id="payoutMethodSelect" style="padding:8px 9px; border-radius:9px; border:1px solid var(--border); font-size:12px; background:#fff;">
+              <option value="Rekening Bank BCA (7820194450)">Bank BCA • 7820194450</option>
+              <option value="Rekening Bank Mandiri (13500881920)">Bank Mandiri • 13500881920</option>
+              <option value="Transfer Instant / E-Wallet Bisnis">Transfer Instant / E-Wallet</option>
+            </select>
+            <button type="button" class="btn-sm" style="background:var(--seller-primary); color:#fff; padding:8px;" onclick="withdrawSellerFunds()">💸 Cairkan Dana</button>
           </div>
         </div>
-        <h3 style="font-size:14.5px; margin-bottom:8px;">📋 Pesanan Masuk dari Pembeli</h3>
+
+        <div id="payoutHistoryBox" class="hidden" style="margin-bottom:12px;">
+          <div class="sec-sub seller">Riwayat Pencairan Dana</div>
+          <div id="payoutHistoryList"></div>
+        </div>
+
+        <h3 style="font-size:14.5px; margin-bottom:8px;">📋 Pesanan Masuk &amp; Penerimaan Dana</h3>
         <div id="sellerOrderList"></div>
       </div>
 
-      <!-- TAB KELOLA PRODUK -->
+      <!-- TAB KELOLA PRODUK, VOUCHER DISKON & EKSPEDISI -->
       <div id="sTabProducts" class="hidden">
-        <div class="card-box form-inline">
-          <h3 style="font-size:14px; margin-bottom:8px;">➕ Tambah Katalog Mebel Baru</h3>
+        <div class="card-box form-inline seller-field">
+          <h3 style="font-size:14px; margin-bottom:8px; color:var(--seller-dark);">➕ Tambah &amp; Upload Foto Katalog Mebel</h3>
           <input id="newPName" type="text" placeholder="Nama produk (misal: Kursi Teras Jati)" />
           <select id="newPCat">
             <option value="Kursi Tamu">Kursi Tamu</option>
@@ -282,10 +558,122 @@
             <input id="newPPrice" type="number" placeholder="Harga Satuan (Rp)" />
             <input id="newPStock" type="number" placeholder="Stok Unit" />
           </div>
+          <input id="newPDesc" type="text" placeholder="Keterangan singkat produk (material, ukuran, finishing)" />
+          <div class="upload-box">
+            <label>📷 Upload Foto Katalog Produk (Langsung tampil di Katalog &amp; Landing Page)</label>
+            <input id="newPPhotoFile" type="file" accept="image/*" />
+          </div>
           <button class="btn-primary btn-seller" onclick="addNewProduct()">Simpan ke Katalog Pembeli</button>
         </div>
-        <h3 style="font-size:14px; margin:10px 0 8px;">🪵 Daftar Stok Produk Toko</h3>
+
+        <div class="card-box form-inline seller-field">
+          <h3 style="font-size:14px; margin-bottom:8px; color:var(--seller-dark);">🎟️ Pemberian Voucher Diskon Toko</h3>
+          <input id="newVCode" type="text" placeholder="Kode voucher (misal: GROSIR100K)" />
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <input id="newVAmount" type="number" placeholder="Nominal Diskon (Rp)" />
+            <input id="newVMin" type="number" placeholder="Min. Belanja (Rp)" />
+          </div>
+          <button type="button" class="btn-primary btn-seller" onclick="addVoucherDiscount()">+ Tambah Voucher Diskon</button>
+          <div id="sellerVoucherList" style="margin-top:10px;"></div>
+        </div>
+
+        <div class="card-box form-inline seller-field">
+          <h3 style="font-size:14px; margin-bottom:8px; color:var(--seller-dark);">🚚 Beri Pilihan Ekspedisi Pengiriman</h3>
+          <input id="newShipName" type="text" placeholder="Nama ekspedisi (misal: Truk Box Jepara-Jatim)" />
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <input id="newShipCost" type="number" placeholder="Tarif Ongkir (Rp)" />
+            <input id="newShipEta" type="text" placeholder="Estimasi (misal: 2-4 Hari)" />
+          </div>
+          <button type="button" class="btn-primary btn-seller" onclick="addShippingOption()">+ Tambah Pilihan Ekspedisi</button>
+          <div id="sellerShippingList" style="margin-top:10px;"></div>
+        </div>
+
+        <h3 style="font-size:14px; margin:12px 0 8px; color:var(--seller-dark);">🪵 Daftar Stok &amp; Foto Katalog Produk</h3>
         <div id="sellerProductList"></div>
+      </div>
+
+      <!-- TAB PROFIL & IDENTITAS TOKO PENJUAL -->
+      <div id="sTabProfile" class="hidden">
+        <div class="profile-hero seller-hero">
+          <div class="avatar-wrap">
+            <div id="sellerAvatarCircle" class="avatar-circle">MG</div>
+            <button type="button" class="avatar-edit-btn seller-btn" onclick="triggerSellerAvatarUpload()">📷 Foto</button>
+          </div>
+          <h3 id="sellerProfDisplayName">Mebel Grosir Shop</h3>
+          <p id="sellerProfDisplayOwner">Pemilik: Choiriyatun Nisak • <span id="sellerProfDisplayEmail">seller@jepara.id</span></p>
+          <div class="profile-meta-pills">
+            <span class="meta-pill">📱 <span id="sellerProfDisplayWa">0813-9876-5432</span></span>
+            <span class="meta-pill">📍 <span id="sellerProfDisplayCity">Tahunan, Jepara</span></span>
+          </div>
+          <div style="font-size:11px; opacity:0.88; margin-top:8px;">
+            Min. Grosir: <strong id="sellerProfDisplayMin">3 unit</strong> • Pengiriman: <strong id="sellerProfDisplayShip">Truk Ekspedisi Jepara</strong>
+          </div>
+        </div>
+
+        <div class="card-box seller-field">
+          <h3 style="font-size:14.5px; margin-bottom:12px; color:var(--seller-dark);">🏪 Profil &amp; Keterangan Akun Penjual</h3>
+
+          <div class="field">
+            <label>Foto Profil / Avatar Penjual</label>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <button type="button" class="btn-outline-seller" style="padding:8px 11px;" onclick="triggerSellerAvatarUpload()">📷 Ganti Foto Profil Penjual</button>
+              <button type="button" id="btnRemoveSellerAvatar" class="btn-sm hidden" style="background:#ffe3e3; color:#c92a2a; padding:8px 10px;" onclick="removeSellerAvatar()">Hapus Foto</button>
+            </div>
+            <div class="hint-text">Tampil pada kartu profil penjual dan header saat masuk sebagai Penjual.</div>
+          </div>
+
+          <div class="field">
+            <label>Nama Toko / Brand</label>
+            <input id="sProfShopName" class="profile-input" type="text" placeholder="contoh: Mebel Grosir Shop" />
+          </div>
+
+          <div class="field">
+            <label>Nama Pemilik / Admin Toko</label>
+            <input id="sProfOwnerName" class="profile-input" type="text" placeholder="Nama penanggung jawab toko" />
+          </div>
+
+          <div class="field">
+            <label>Email Akun Penjual</label>
+            <input id="sProfEmail" class="profile-input" type="email" placeholder="contoh: seller@jepara.id" />
+          </div>
+
+          <div class="field">
+            <label>Nomor WhatsApp (WA) Toko</label>
+            <input id="sProfWa" class="profile-input" type="tel" placeholder="contoh: 081398765432" />
+          </div>
+
+          <div class="field">
+            <label>Lokasi Workshop / Kota Asal</label>
+            <input id="sProfLocation" class="profile-input" type="text" placeholder="contoh: Tahunan, Jepara, Jawa Tengah" />
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <div class="field">
+              <label>Minimal Order Grosir</label>
+              <input id="sProfMinOrder" class="profile-input" type="text" placeholder="contoh: 3 unit" />
+            </div>
+            <div class="field">
+              <label>Layanan Pengiriman</label>
+              <input id="sProfShipping" class="profile-input" type="text" placeholder="contoh: Truk Ekspedisi Jepara" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Keterangan / Deskripsi Toko</label>
+            <textarea id="sProfDesc" class="profile-textarea" placeholder="Jelaskan spesialisasi kayu, finishing, dan layanan grosir toko..."></textarea>
+          </div>
+
+          <button type="button" class="btn-primary btn-seller" onclick="saveSellerProfile()">Simpan Profil &amp; Keterangan Toko</button>
+        </div>
+
+        <div class="card-box form-inline seller-field">
+          <h3 style="font-size:14px; margin-bottom:8px; color:var(--seller-dark);">🎨 Logo Brand Aplikasi &amp; Reset Data</h3>
+          <div class="upload-box">
+            <label>🖼️ Upload Logo Brand (Landing Page, Login &amp; Header)</label>
+            <input id="shopLogoFile" type="file" accept="image/*" onchange="handleLogoUpload(event)" />
+          </div>
+          <button type="button" class="btn-sm" style="width:100%; background:#f1f3f5; color:#333; padding:9px;" onclick="resetDemoData()">Reset Semua Data ke Awal</button>
+        </div>
       </div>
     </main>
 
@@ -301,15 +689,21 @@
       <button class="nav-item" id="navBOrd" onclick="switchBuyerTab('orders')">
         <span class="ico">📦</span>Pesanan
       </button>
+      <button class="nav-item" id="navBProf" onclick="switchBuyerTab('profile')">
+        <span class="ico">👤</span>Profil
+      </button>
     </nav>
 
     <!-- BOTTOM NAV PENJUAL -->
     <nav id="sellerNav" class="bottom-nav hidden">
       <button class="nav-item active-seller" id="navSDash" onclick="switchSellerTab('dash')">
-        <span class="ico">📊</span>Pesanan Toko
+        <span class="ico">📊</span>Pesanan
       </button>
       <button class="nav-item" id="navSProd" onclick="switchSellerTab('products')">
-        <span class="ico">🪵</span>Kelola Produk
+        <span class="ico">🪵</span>Katalog
+      </button>
+      <button class="nav-item" id="navSProf" onclick="switchSellerTab('profile')">
+        <span class="ico">🏪</span>Profil Toko
       </button>
     </nav>
   </section>
@@ -321,12 +715,12 @@
         <span id="mCat" class="p-cat">KATEGORI</span>
         <button onclick="document.getElementById('detailModal').classList.add('hidden')" style="border:none;background:#eee;padding:4px 9px;border-radius:8px;font-weight:700;cursor:pointer;">✕</button>
       </div>
-      <div id="mEmoji" style="font-size:52px; text-align:center; background:var(--wood-soft); padding:18px; border-radius:14px; margin-bottom:12px;">🪑</div>
+      <div id="mVisual" style="height:150px;display:flex;align-items:center;justify-content:center;font-size:58px;background:var(--wood-soft);border-radius:14px;margin-bottom:12px;overflow:hidden;">🪑</div>
       <h3 id="mTitle" style="font-size:17px; margin-bottom:4px;">Nama Produk</h3>
       <div id="mPrice" style="font-size:16px; font-weight:800; color:var(--wood-accent); margin-bottom:8px;">Rp 0</div>
       <p id="mDesc" style="font-size:12.5px; color:var(--muted); line-height:1.5; margin-bottom:12px;"></p>
       <div style="background:#eef9f0; padding:10px; border-radius:10px; font-size:12px; color:#2b8a3e; margin-bottom:14px;">
-        💡 <strong>Skema Grosir:</strong> Pembelian minimal <strong>3 unit</strong> otomatis diskon <strong>15%</strong> untuk reseller &amp; proyek hotel/kafe.
+        💡 <strong>Skema Grosir:</strong> Pembelian minimal <strong>3 unit</strong> otomatis diskon <strong>15%</strong> + bisa digabung voucher diskon toko.
       </div>
       <button id="mAddBtn" class="btn-primary btn-buyer">+ Tambah ke Keranjang</button>
     </div>
@@ -334,33 +728,242 @@
 </div>
 
 <script>
-  let loginRole = 'buyer';
-  let currentCategory = 'Semua';
+  const STORAGE_KEY = 'mebel_grosir_shop_state_v4';
 
-  let products = [
-    { id: 1, name: 'Set Kursi Tamu Jati Minimalis', cat: 'Kursi Tamu', price: 3200000, stock: 14, emoji: '🛋️', desc: 'Kayu jati perhutani grade A, konstruksi kokoh dengan busa dudukan royal foam.' },
-    { id: 2, name: 'Meja Makan Jati 6 Kursi', cat: 'Meja Makan', price: 4500000, stock: 9, emoji: '🍽️', desc: 'Ukuran meja 160x90 cm dengan finishing halus tahan gores, cocok untuk rumah & resto.' },
-    { id: 3, name: 'Lemari Pakaian 3 Pintu Ukir', cat: 'Lemari', price: 3800000, stock: 7, emoji: '🚪', desc: 'Ukiran khas Jepara dengan laci penyimpanan dalam dan engsel soft-close.' },
-    { id: 4, name: 'Dipan Tempat Tidur Jati 180x200', cat: 'Dipan', price: 2950000, stock: 12, emoji: '🛏️', desc: 'Rangka kayu jati solid anti rayap dengan sandaran kepala ergonomis.' },
-    { id: 5, name: 'Kursi Cafe Jati Rotan Alami', cat: 'Kursi Tamu', price: 650000, stock: 45, emoji: '🪑', desc: 'Best seller proyek kafe & restoran, anyaman rotan alami kuat dan ringan.' },
-    { id: 6, name: 'Buffet TV Minimalis Jati Retro', cat: 'Lemari', price: 2100000, stock: 11, emoji: '📺', desc: 'Desain Scandinavian Jepara panjang 150 cm dengan 2 pintu geser & 3 laci.' }
+  const DEFAULT_PRODUCTS = [
+    { id: 1, name: 'Set Kursi Tamu Jati Minimalis', cat: 'Kursi Tamu', price: 3200000, stock: 14, emoji: '🛋️', photo: '', desc: 'Kayu jati perhutani grade A, konstruksi kokoh dengan busa dudukan royal foam.' },
+    { id: 2, name: 'Meja Makan Jati 6 Kursi', cat: 'Meja Makan', price: 4500000, stock: 9, emoji: '🍽️', photo: '', desc: 'Ukuran meja 160x90 cm dengan finishing halus tahan gores, cocok untuk rumah & resto.' },
+    { id: 3, name: 'Lemari Pakaian 3 Pintu Ukir', cat: 'Lemari', price: 3800000, stock: 7, emoji: '🚪', photo: '', desc: 'Ukiran khas Jepara dengan laci penyimpanan dalam dan engsel soft-close.' },
+    { id: 4, name: 'Dipan Tempat Tidur Jati 180x200', cat: 'Dipan', price: 2950000, stock: 12, emoji: '🛏️', photo: '', desc: 'Rangka kayu jati solid anti rayap dengan sandaran kepala ergonomis.' },
+    { id: 5, name: 'Kursi Cafe Jati Rotan Alami', cat: 'Kursi Tamu', price: 650000, stock: 45, emoji: '🪑', photo: '', desc: 'Best seller proyek kafe & restoran, anyaman rotan alami kuat dan ringan.' },
+    { id: 6, name: 'Buffet TV Minimalis Jati Retro', cat: 'Lemari', price: 2100000, stock: 11, emoji: '📺', photo: '', desc: 'Desain Scandinavian Jepara panjang 150 cm dengan 2 pintu geser & 3 laci.' }
   ];
 
-  let cart = [
-    { productId: 5, qty: 4 }
+  const DEFAULT_VOUCHERS = [
+    { id: 'v-none', code: 'TANPA VOUCHER', discount: 0, minSpend: 0, label: 'Tidak memakai voucher diskon' },
+    { id: 'v-150k', code: 'JEPARA150K', discount: 150000, minSpend: 1500000, label: 'Potongan Rp 150.000 (Min. belanja Rp 1,5 Jt)' },
+    { id: 'v-350k', code: 'GROSIR350K', discount: 350000, minSpend: 3500000, label: 'Potongan Rp 350.000 (Min. belanja Rp 3,5 Jt)' }
   ];
 
-  let orders = [
+  const DEFAULT_SHIPPING = [
+    { id: 's-truk', name: 'Truk Ekspedisi Jepara (Pulau Jawa)', cost: 250000, eta: '2-4 Hari' },
+    { id: 's-kargo', name: 'Kargo Mebel Antar Pulau + Palet Kayu', cost: 650000, eta: '5-9 Hari' },
+    { id: 's-pickup', name: 'Ambil Sendiri di Workshop Jepara', cost: 0, eta: 'Jadwal Konfirmasi' }
+  ];
+
+  const DEFAULT_BUYER_PROFILE = {
+    name: 'Choiriyatun Nisak',
+    email: 'pembeli@mebel.id',
+    whatsapp: '0812-3456-7890',
+    avatar: ''
+  };
+
+  const DEFAULT_SELLER_PROFILE = {
+    shopName: 'Mebel Grosir Shop',
+    ownerName: 'Choiriyatun Nisak',
+    email: 'seller@jepara.id',
+    whatsapp: '0813-9876-5432',
+    location: 'Tahunan, Jepara, Jawa Tengah',
+    minOrder: '3 unit',
+    shipping: 'Truk Ekspedisi Jepara',
+    description: 'Sentra produksi mebel kayu jati & mahoni Jepara untuk kebutuhan grosir, kafe, hotel, dan reseller.',
+    avatar: ''
+  };
+
+  const DEFAULT_ORDERS = [
     {
       id: 'ORD-2026-01',
-      buyerName: 'Toko Mebel Berkah Semarang',
+      buyerName: 'Choiriyatun Nisak',
+      buyerEmail: 'pembeli@mebel.id',
+      buyerWa: '0812-3456-7890',
       items: 'Kursi Cafe Jati Rotan Alami (4 unit)',
       finishing: 'Natural Jati Gloss',
+      voucherCode: 'JEPARA150K',
+      voucherDisc: 150000,
+      shippingName: 'Truk Ekspedisi Jepara (Pulau Jawa)',
+      shippingCost: 250000,
+      paymentMethod: 'Transfer Bank BCA / Mandiri (Verifikasi Otomatis)',
       address: 'Jl. Pemuda No. 45, Semarang',
-      total: 2210000,
-      status: 'Proses Finishing'
+      total: 2310000,
+      status: 'Selesai',
+      payoutClaimed: false
     }
   ];
+
+  let loginRole = 'buyer';
+  let currentCategory = 'Semua';
+  let replacingProductId = null;
+  let brandLogoData = '';
+  let buyerProfile = { ...DEFAULT_BUYER_PROFILE };
+  let sellerProfile = { ...DEFAULT_SELLER_PROFILE };
+  let products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+  let vouchers = JSON.parse(JSON.stringify(DEFAULT_VOUCHERS));
+  let shippingOptions = JSON.parse(JSON.stringify(DEFAULT_SHIPPING));
+  let cart = [{ productId: 5, qty: 4 }];
+  let orders = JSON.parse(JSON.stringify(DEFAULT_ORDERS));
+  let withdrawnTotal = 0;
+  let payoutHistory = [];
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        brandLogoData,
+        buyerProfile,
+        sellerProfile,
+        products,
+        vouchers,
+        shippingOptions,
+        cart,
+        orders,
+        withdrawnTotal,
+        payoutHistory
+      }));
+    } catch (e) {
+      // Abaikan jika kuota storage penuh
+    }
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (typeof parsed.brandLogoData === 'string') brandLogoData = parsed.brandLogoData;
+      if (parsed.buyerProfile && typeof parsed.buyerProfile === 'object') {
+        buyerProfile = { ...DEFAULT_BUYER_PROFILE, ...parsed.buyerProfile };
+      }
+      if (parsed.sellerProfile && typeof parsed.sellerProfile === 'object') {
+        sellerProfile = { ...DEFAULT_SELLER_PROFILE, ...parsed.sellerProfile };
+      }
+      if (Array.isArray(parsed.products) && parsed.products.length) products = parsed.products;
+      if (Array.isArray(parsed.vouchers) && parsed.vouchers.length) vouchers = parsed.vouchers;
+      if (Array.isArray(parsed.shippingOptions) && parsed.shippingOptions.length) shippingOptions = parsed.shippingOptions;
+      if (Array.isArray(parsed.cart)) cart = parsed.cart;
+      if (Array.isArray(parsed.orders) && parsed.orders.length) orders = parsed.orders;
+      if (typeof parsed.withdrawnTotal === 'number') withdrawnTotal = parsed.withdrawnTotal;
+      if (Array.isArray(parsed.payoutHistory)) payoutHistory = parsed.payoutHistory;
+    } catch (e) {
+      // Gunakan default jika gagal parsing
+    }
+  }
+
+  function getInitials(name) {
+    const parts = (name || 'MK').trim().split(/\s+/);
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return (parts[0][0] + parts[1][0]).toUpperCase();
+  }
+
+  function renderVisualHtml(item, cssClass) {
+    if (item.photo) {
+      return `<img src="${item.photo}" alt="${item.name}" />`;
+    }
+    return `<span class="${cssClass || ''}">${item.emoji || '🪑'}</span>`;
+  }
+
+  function formatCompactRp(num) {
+    if (num >= 1000000) return 'Rp ' + (num / 1000000).toFixed(1).replace('.', ',') + ' Jt';
+    if (num >= 1000) return 'Rp ' + Math.round(num / 1000) + ' Rb';
+    return 'Rp ' + num.toLocaleString('id-ID');
+  }
+
+  function renderBuyerProfileUI() {
+    const initials = getInitials(buyerProfile.name);
+    const avatarHtml = buyerProfile.avatar
+      ? `<img src="${buyerProfile.avatar}" alt="${buyerProfile.name}" />`
+      : initials;
+
+    document.getElementById('buyerAvatarCircle').innerHTML = avatarHtml;
+    document.getElementById('profileDisplayName').textContent = buyerProfile.name || 'Pembeli Grosir';
+    document.getElementById('profileDisplayEmail').textContent = buyerProfile.email || '-';
+    document.getElementById('profileDisplayWa').textContent = buyerProfile.whatsapp || '-';
+
+    document.getElementById('profNameInput').value = buyerProfile.name || '';
+    document.getElementById('profEmailInput').value = buyerProfile.email || '';
+    document.getElementById('profWaInput').value = buyerProfile.whatsapp || '';
+
+    document.getElementById('btnRemoveBuyerAvatar').classList.toggle('hidden', !buyerProfile.avatar);
+
+    document.getElementById('cartBuyerNamePreview').textContent = buyerProfile.name || 'Pembeli Grosir';
+    document.getElementById('cartBuyerWaPreview').textContent = buyerProfile.whatsapp || '-';
+
+    if (!document.getElementById('mainApp').classList.contains('hidden') && loginRole === 'buyer') {
+      document.getElementById('topTitle').textContent = sellerProfile.shopName || 'Mebel Grosir Shop';
+      document.getElementById('topSub').textContent = `Halo, ${buyerProfile.name} • ${buyerProfile.whatsapp}`;
+      document.getElementById('topbarAvatar').innerHTML = avatarHtml;
+    }
+  }
+
+  function renderSellerProfileUI() {
+    const initials = getInitials(sellerProfile.shopName || sellerProfile.ownerName);
+    const sAvatarHtml = sellerProfile.avatar
+      ? `<img src="${sellerProfile.avatar}" alt="${sellerProfile.shopName}" />`
+      : initials;
+
+    document.getElementById('sellerAvatarCircle').innerHTML = sAvatarHtml;
+    document.getElementById('sellerProfDisplayName').textContent = sellerProfile.shopName || 'Mebel Grosir Shop';
+    document.getElementById('sellerProfDisplayOwner').innerHTML =
+      `Pemilik: <strong>${sellerProfile.ownerName || '-'}</strong> • <span id="sellerProfDisplayEmail">${sellerProfile.email || '-'}</span>`;
+    document.getElementById('sellerProfDisplayWa').textContent = sellerProfile.whatsapp || '-';
+    document.getElementById('sellerProfDisplayCity').textContent = sellerProfile.location || '-';
+    document.getElementById('sellerProfDisplayMin').textContent = sellerProfile.minOrder || '3 unit';
+    document.getElementById('sellerProfDisplayShip').textContent = sellerProfile.shipping || 'Truk Ekspedisi Jepara';
+
+    document.getElementById('sProfShopName').value = sellerProfile.shopName || '';
+    document.getElementById('sProfOwnerName').value = sellerProfile.ownerName || '';
+    document.getElementById('sProfEmail').value = sellerProfile.email || '';
+    document.getElementById('sProfWa').value = sellerProfile.whatsapp || '';
+    document.getElementById('sProfLocation').value = sellerProfile.location || '';
+    document.getElementById('sProfMinOrder').value = sellerProfile.minOrder || '';
+    document.getElementById('sProfShipping').value = sellerProfile.shipping || '';
+    document.getElementById('sProfDesc').value = sellerProfile.description || '';
+
+    document.getElementById('btnRemoveSellerAvatar').classList.toggle('hidden', !sellerProfile.avatar);
+
+    if (!document.getElementById('mainApp').classList.contains('hidden') && loginRole === 'seller') {
+      document.getElementById('topTitle').textContent = `Seller Centre • ${sellerProfile.shopName}`;
+      document.getElementById('topSub').textContent = `${sellerProfile.ownerName} • ${sellerProfile.whatsapp}`;
+      document.getElementById('topbarAvatar').innerHTML = sAvatarHtml;
+    }
+  }
+
+  function applyBranding() {
+    const sName = sellerProfile.shopName || 'Mebel Grosir Shop';
+    document.title = `${sName} — Sentra Mebel Jati & Mahoni Jepara`;
+    document.getElementById('landBrandName').textContent = sName;
+    document.getElementById('landFooterBrand').textContent = sName;
+    document.getElementById('loginBrandTitle').textContent = sName;
+    document.getElementById('sellerBannerTitle').textContent = `Seller Centre — ${sName}`;
+    document.getElementById('sellerBannerDesc').textContent =
+      sellerProfile.description || 'Kelola pesanan masuk, penerimaan & pencairan dana, voucher diskon, serta pilihan ekspedisi toko.';
+
+    const logoHtml = brandLogoData
+      ? `<img src="${brandLogoData}" alt="Logo ${sName}" />`
+      : '🪑';
+    document.getElementById('landLogoBox').innerHTML = logoHtml;
+    document.getElementById('loginLogoBox').innerHTML = logoHtml;
+
+    const featured = products.slice(0, 4);
+    document.getElementById('landPreviewStrip').innerHTML = featured.map(p => {
+      const shortPrice = p.price >= 1000000
+        ? `Mulai Rp ${(p.price / 1000000).toFixed(1).replace('.', ',')} Jt`
+        : `Mulai Rp ${Math.round(p.price / 1000)} Rb`;
+      return `
+        <div class="prev-card">
+          <div class="em">${renderVisualHtml(p)}</div>
+          <div class="nm">${p.name}</div>
+          <div class="pr">${shortPrice}</div>
+        </div>
+      `;
+    }).join('');
+
+    if (!document.getElementById('mainApp').classList.contains('hidden')) {
+      if (loginRole === 'buyer') {
+        renderBuyerProfileUI();
+      } else {
+        renderSellerProfileUI();
+      }
+    }
+  }
 
   function showToast(msg) {
     const t = document.getElementById('toast');
@@ -371,6 +974,18 @@
 
   function formatRp(num) {
     return 'Rp ' + num.toLocaleString('id-ID');
+  }
+
+  function goToLogin(role) {
+    document.getElementById('landingScreen').classList.add('hidden');
+    document.getElementById('loginScreen').classList.remove('hidden');
+    selectLoginRole(role || 'buyer');
+  }
+
+  function backToLanding() {
+    document.getElementById('loginScreen').classList.add('hidden');
+    document.getElementById('landingScreen').classList.remove('hidden');
+    applyBranding();
   }
 
   function selectLoginRole(role) {
@@ -387,7 +1002,7 @@
       bBtn.className = 'role-btn active-buyer';
       sBtn.className = 'role-btn';
       desc.className = 'role-desc buyer';
-      desc.innerHTML = '<strong>Mode Pembeli (Buyer App):</strong> Cari katalog mebel Jepara, hitung otomatis harga grosir per partai, dan lacak pengiriman truk ekspedisi.';
+      desc.innerHTML = '<strong>Mode Pembeli (Buyer App):</strong> Pilih metode pembayaran, voucher diskon, dan ekspedisi saat checkout serta atur profil pembeli.';
       lbl.textContent = 'Email / Username Pembeli';
       inpU.placeholder = 'contoh: pembeli@mebel.id';
       subBtn.className = 'btn-primary btn-buyer';
@@ -396,7 +1011,7 @@
       bBtn.className = 'role-btn';
       sBtn.className = 'role-btn active-seller';
       desc.className = 'role-desc seller';
-      desc.innerHTML = '<strong>Mode Penjual (Seller Centre):</strong> Kelola pesanan masuk dari reseller/pembeli, update status produksi, dan tambah stok produk.';
+      desc.innerHTML = '<strong>Mode Penjual (Seller Centre):</strong> Kelola pencairan dana, voucher diskon, pilihan ekspedisi, upload foto katalog &amp; profil toko.';
       lbl.textContent = 'Email / ID Toko Penjual';
       inpU.placeholder = 'contoh: seller@jepara.id';
       subBtn.className = 'btn-primary btn-seller';
@@ -411,10 +1026,10 @@
 
   function fillDemo() {
     if (loginRole === 'buyer') {
-      document.getElementById('inpUser').value = 'pembeli@mebel.id';
+      document.getElementById('inpUser').value = buyerProfile.email || 'pembeli@mebel.id';
       document.getElementById('inpPass').value = 'pembeli123';
     } else {
-      document.getElementById('inpUser').value = 'seller@jepara.id';
+      document.getElementById('inpUser').value = sellerProfile.email || 'seller@jepara.id';
       document.getElementById('inpPass').value = 'penjual123';
     }
     showToast('Akun demo terisi! Klik tombol Masuk.');
@@ -442,33 +1057,47 @@
 
     const topbar = document.getElementById('topbar');
     if (loginRole === 'buyer') {
+      if (u.includes('@')) {
+        buyerProfile.email = u;
+        saveState();
+      }
       topbar.className = 'topbar buyer-theme';
-      document.getElementById('topTitle').textContent = 'Mebel Grosir Shop';
-      document.getElementById('topSub').textContent = 'POV Pembeli • ' + u;
       document.getElementById('buyerView').classList.remove('hidden');
       document.getElementById('buyerNav').classList.remove('hidden');
       document.getElementById('sellerView').classList.add('hidden');
       document.getElementById('sellerNav').classList.add('hidden');
+      renderBuyerProfileUI();
       switchBuyerTab('catalog');
       renderCatalog();
       updateCartBadge();
     } else {
+      if (u.includes('@')) {
+        sellerProfile.email = u;
+        saveState();
+      }
       topbar.className = 'topbar seller-theme';
-      document.getElementById('topTitle').textContent = 'Seller Centre Jepara';
-      document.getElementById('topSub').textContent = 'POV Penjual • ' + u;
       document.getElementById('sellerView').classList.remove('hidden');
       document.getElementById('sellerNav').classList.remove('hidden');
       document.getElementById('buyerView').classList.add('hidden');
       document.getElementById('buyerNav').classList.add('hidden');
+      renderSellerProfileUI();
       switchSellerTab('dash');
       renderSellerDash();
+    }
+  }
+
+  function handleTopAvatarClick() {
+    if (loginRole === 'buyer') {
+      switchBuyerTab('profile');
+    } else {
+      switchSellerTab('profile');
     }
   }
 
   function logout() {
     document.getElementById('mainApp').classList.add('hidden');
     document.getElementById('loginScreen').classList.remove('hidden');
-    showToast('Berhasil keluar. Silakan pilih akun.');
+    showToast('Berhasil keluar. Silakan pilih akun atau kembali ke Beranda.');
   }
 
   /* BUYER LOGIC */
@@ -476,14 +1105,136 @@
     document.getElementById('bTabCatalog').classList.toggle('hidden', tab !== 'catalog');
     document.getElementById('bTabCart').classList.toggle('hidden', tab !== 'cart');
     document.getElementById('bTabOrders').classList.toggle('hidden', tab !== 'orders');
+    document.getElementById('bTabProfile').classList.toggle('hidden', tab !== 'profile');
 
     document.getElementById('navBCat').className = 'nav-item' + (tab === 'catalog' ? ' active-buyer' : '');
     document.getElementById('navBCart').className = 'nav-item' + (tab === 'cart' ? ' active-buyer' : '');
     document.getElementById('navBOrd').className = 'nav-item' + (tab === 'orders' ? ' active-buyer' : '');
+    document.getElementById('navBProf').className = 'nav-item' + (tab === 'profile' ? ' active-buyer' : '');
 
     if (tab === 'catalog') renderCatalog();
-    if (tab === 'cart') renderCart();
+    if (tab === 'cart') {
+      renderBuyerProfileUI();
+      populateCheckoutOptions();
+      renderCart();
+    }
     if (tab === 'orders') renderBuyerOrders();
+    if (tab === 'profile') renderBuyerProfileUI();
+  }
+
+  function populateCheckoutOptions() {
+    const vSel = document.getElementById('voucherSelect');
+    const prevV = vSel.value;
+    vSel.innerHTML = vouchers.map(v =>
+      `<option value="${v.id}">${v.code} — ${v.discount > 0 ? 'Diskon ' + formatRp(v.discount) : 'Tanpa Potongan'}</option>`
+    ).join('');
+    if (prevV && vouchers.some(v => v.id === prevV)) vSel.value = prevV;
+
+    const sSel = document.getElementById('shippingSelect');
+    const prevS = sSel.value;
+    sSel.innerHTML = shippingOptions.map(s =>
+      `<option value="${s.id}">${s.name} (${s.cost === 0 ? 'Gratis' : formatRp(s.cost)} • ${s.eta})</option>`
+    ).join('');
+    if (prevS && shippingOptions.some(s => s.id === prevS)) sSel.value = prevS;
+  }
+
+  function computeCartBreakdown() {
+    let sub = 0;
+    let wholesaleDisc = 0;
+    cart.forEach(item => {
+      const p = products.find(x => x.id === item.productId);
+      if (!p) return;
+      const lineTotal = p.price * item.qty;
+      sub += lineTotal;
+      if (item.qty >= 3) wholesaleDisc += Math.round(lineTotal * 0.15);
+    });
+
+    const afterWholesale = Math.max(0, sub - wholesaleDisc);
+    const vId = document.getElementById('voucherSelect').value;
+    const vObj = vouchers.find(v => v.id === vId) || vouchers[0];
+    let voucherDisc = 0;
+    let voucherMsg = vObj ? vObj.label : '';
+
+    if (vObj && vObj.discount > 0) {
+      if (afterWholesale >= vObj.minSpend) {
+        voucherDisc = Math.min(afterWholesale, vObj.discount);
+        voucherMsg = `✓ Voucher ${vObj.code} aktif! Hemat ${formatRp(voucherDisc)}.`;
+      } else {
+        voucherMsg = `Belum memenuhi min. belanja ${formatRp(vObj.minSpend)} untuk voucher ${vObj.code}.`;
+      }
+    }
+
+    const sId = document.getElementById('shippingSelect').value;
+    const sObj = shippingOptions.find(s => s.id === sId) || shippingOptions[0];
+    const shipCost = sObj ? sObj.cost : 0;
+    const shipMsg = sObj ? `Estimasi tiba: ${sObj.eta} • Layanan: ${sObj.name}` : '';
+
+    const grandTotal = Math.max(0, afterWholesale - voucherDisc + shipCost);
+    return { sub, wholesaleDisc, voucherObj: vObj, voucherDisc, voucherMsg, shipObj: sObj, shipCost, shipMsg, grandTotal };
+  }
+
+  function recalcCheckout() {
+    if (cart.length === 0) return;
+    const b = computeCartBreakdown();
+    document.getElementById('subTotalText').textContent = formatRp(b.sub);
+    document.getElementById('discTotalText').textContent = '- ' + formatRp(b.wholesaleDisc);
+    document.getElementById('voucherTotalText').textContent = '- ' + formatRp(b.voucherDisc);
+    document.getElementById('shipCostText').textContent = b.shipCost === 0 ? 'Gratis' : formatRp(b.shipCost);
+    document.getElementById('grandTotalText').textContent = formatRp(b.grandTotal);
+    document.getElementById('voucherHintText').textContent = b.voucherMsg;
+    document.getElementById('shippingHintText').textContent = b.shipMsg;
+  }
+
+  function triggerBuyerAvatarUpload() {
+    const inp = document.getElementById('buyerAvatarFileInput');
+    inp.value = '';
+    inp.click();
+  }
+
+  function handleBuyerAvatarUpload(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      buyerProfile.avatar = reader.result;
+      saveState();
+      renderBuyerProfileUI();
+      showToast('Foto profil pembeli berhasil diperbarui!');
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function removeBuyerAvatar() {
+    buyerProfile.avatar = '';
+    saveState();
+    renderBuyerProfileUI();
+    showToast('Foto profil dihapus.');
+  }
+
+  function saveBuyerProfile() {
+    const newName = document.getElementById('profNameInput').value.trim();
+    const newEmail = document.getElementById('profEmailInput').value.trim();
+    const newWa = document.getElementById('profWaInput').value.trim();
+
+    if (!newName) {
+      showToast('Nama pembeli tidak boleh kosong!');
+      return;
+    }
+    if (!newEmail || !newEmail.includes('@')) {
+      showToast('Masukkan alamat email yang valid!');
+      return;
+    }
+    if (!newWa || newWa.length < 8) {
+      showToast('Masukkan nomor WhatsApp aktif!');
+      return;
+    }
+
+    buyerProfile.name = newName;
+    buyerProfile.email = newEmail;
+    buyerProfile.whatsapp = newWa;
+    saveState();
+    renderBuyerProfileUI();
+    showToast('Profil pembeli (nama, email & WA) disimpan!');
   }
 
   function renderCatalog() {
@@ -504,7 +1255,7 @@
         <div class="p-card">
           <div class="p-thumb">
             <span class="grosir-tag">Grosir -15%</span>
-            ${p.emoji}
+            ${renderVisualHtml(p)}
           </div>
           <div class="p-body">
             <div>
@@ -533,7 +1284,12 @@
     const p = products.find(x => x.id === id);
     if (!p) return;
     document.getElementById('mCat').textContent = p.cat;
-    document.getElementById('mEmoji').textContent = p.emoji;
+    const vis = document.getElementById('mVisual');
+    if (p.photo) {
+      vis.innerHTML = `<img src="${p.photo}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;" />`;
+    } else {
+      vis.innerHTML = p.emoji || '🪑';
+    }
     document.getElementById('mTitle').textContent = p.name;
     document.getElementById('mPrice').textContent = formatRp(p.price) + ' / unit';
     document.getElementById('mDesc').textContent = p.desc;
@@ -555,6 +1311,7 @@
     if (found) found.qty += 1;
     else cart.push({ productId: id, qty: 1 });
     updateCartBadge();
+    saveState();
     showToast('Ditambahkan ke keranjang!');
   }
 
@@ -571,6 +1328,7 @@
     cart[idx].qty += delta;
     if (cart[idx].qty <= 0) cart.splice(idx, 1);
     updateCartBadge();
+    saveState();
     renderCart();
   }
 
@@ -583,14 +1341,10 @@
       return;
     }
 
-    let sub = 0;
-    let disc = 0;
     listEl.innerHTML = cart.map(item => {
       const p = products.find(x => x.id === item.productId);
       const lineTotal = p.price * item.qty;
       const lineDisc = item.qty >= 3 ? Math.round(lineTotal * 0.15) : 0;
-      sub += lineTotal;
-      disc += lineDisc;
       return `
         <div class="card-box">
           <div class="row-between">
@@ -609,52 +1363,64 @@
       `;
     }).join('');
 
-    document.getElementById('subTotalText').textContent = formatRp(sub);
-    document.getElementById('discTotalText').textContent = '- ' + formatRp(disc);
-    document.getElementById('grandTotalText').textContent = formatRp(sub - disc);
     sumEl.classList.remove('hidden');
+    recalcCheckout();
   }
 
   function checkoutOrder() {
     if (cart.length === 0) return;
-    let sub = 0, disc = 0;
+    const b = computeCartBreakdown();
     const summaryItems = cart.map(item => {
       const p = products.find(x => x.id === item.productId);
-      const lt = p.price * item.qty;
-      sub += lt;
-      if (item.qty >= 3) disc += Math.round(lt * 0.15);
       p.stock = Math.max(0, p.stock - item.qty);
       return `${p.name} (${item.qty} unit)`;
     }).join(', ');
 
     orders.unshift({
       id: 'ORD-2026-0' + (orders.length + 1),
-      buyerName: document.getElementById('inpUser').value || 'Pembeli Grosir',
+      buyerName: buyerProfile.name || 'Pembeli Grosir',
+      buyerEmail: buyerProfile.email || '-',
+      buyerWa: buyerProfile.whatsapp || '-',
       items: summaryItems,
       finishing: document.getElementById('finishSelect').value,
+      voucherCode: b.voucherDisc > 0 ? b.voucherObj.code : 'Tanpa Voucher',
+      voucherDisc: b.voucherDisc,
+      shippingName: b.shipObj ? b.shipObj.name : '-',
+      shippingCost: b.shipCost,
+      paymentMethod: document.getElementById('paymentSelect').value,
       address: document.getElementById('shipAddr').value,
-      total: sub - disc,
-      status: 'Menunggu Konfirmasi'
+      total: b.grandTotal,
+      status: 'Menunggu Konfirmasi',
+      payoutClaimed: false
     });
 
     cart = [];
     updateCartBadge();
+    saveState();
     showToast('Pesanan berhasil dibuat! Cek tab Pesanan.');
     switchBuyerTab('orders');
   }
 
+  function getStatusBadgeClass(status) {
+    if (status === 'Menunggu Konfirmasi') return 'st-wait';
+    if (status === 'Proses Finishing') return 'st-proc';
+    if (status === 'Dikirim Truk Ekspedisi') return 'st-ship';
+    return 'st-done';
+  }
+
   function renderBuyerOrders() {
     document.getElementById('buyerOrderList').innerHTML = orders.map(o => {
-      const stClass = o.status === 'Menunggu Konfirmasi' ? 'st-wait' : (o.status === 'Proses Finishing' ? 'st-proc' : 'st-ship');
       return `
         <div class="card-box">
           <div class="row-between" style="margin-bottom:6px;">
             <strong style="font-size:12.5px;">${o.id}</strong>
-            <span class="badge-status ${stClass}">${o.status}</span>
+            <span class="badge-status ${getStatusBadgeClass(o.status)}">${o.status}</span>
           </div>
           <div style="font-size:12.5px; font-weight:600; margin-bottom:4px;">${o.items}</div>
-          <div style="font-size:11.5px; color:var(--muted);">Finishing: ${o.finishing}</div>
-          <div style="font-size:11.5px; color:var(--muted); margin-bottom:6px;">Tujuan: ${o.address}</div>
+          <div style="font-size:11.5px; color:var(--muted);">Pemesan: ${o.buyerName} (WA: ${o.buyerWa || '-'})</div>
+          <div style="font-size:11.5px; color:var(--muted);">Finishing: ${o.finishing} • Bayar: ${o.paymentMethod || '-'}</div>
+          <div style="font-size:11.5px; color:var(--muted);">Ekspedisi: ${o.shippingName || '-'} (${o.shippingCost ? formatRp(o.shippingCost) : 'Gratis'})</div>
+          <div style="font-size:11.5px; color:var(--muted); margin-bottom:6px;">Voucher: ${o.voucherCode || 'Tanpa Voucher'}${o.voucherDisc ? ' (-' + formatRp(o.voucherDisc) + ')' : ''} • Tujuan: ${o.address}</div>
           <div class="row-between" style="border-top:1px solid var(--border); padding-top:6px;">
             <span style="font-size:11.5px;">Total Tagihan</span>
             <strong style="color:var(--wood-accent); font-size:13.5px;">${formatRp(o.total)}</strong>
@@ -668,38 +1434,96 @@
   function switchSellerTab(tab) {
     document.getElementById('sTabDash').classList.toggle('hidden', tab !== 'dash');
     document.getElementById('sTabProducts').classList.toggle('hidden', tab !== 'products');
+    document.getElementById('sTabProfile').classList.toggle('hidden', tab !== 'profile');
+
     document.getElementById('navSDash').className = 'nav-item' + (tab === 'dash' ? ' active-seller' : '');
     document.getElementById('navSProd').className = 'nav-item' + (tab === 'products' ? ' active-seller' : '');
+    document.getElementById('navSProf').className = 'nav-item' + (tab === 'profile' ? ' active-seller' : '');
+
     if (tab === 'dash') renderSellerDash();
-    if (tab === 'products') renderSellerProducts();
+    if (tab === 'products') {
+      renderSellerProducts();
+      renderSellerVouchersAndShipping();
+    }
+    if (tab === 'profile') renderSellerProfileUI();
+  }
+
+  function getAvailablePayoutAmount() {
+    const eligibleTotal = orders
+      .filter(o => o.status === 'Selesai' || o.status === 'Dikirim Truk Ekspedisi')
+      .reduce((s, o) => s + o.total, 0);
+    return Math.max(0, eligibleTotal - withdrawnTotal);
+  }
+
+  function withdrawSellerFunds() {
+    const avail = getAvailablePayoutAmount();
+    if (avail <= 0) {
+      showToast('Belum ada dana siap cair dari pesanan selesai/dikirim.');
+      return;
+    }
+    const method = document.getElementById('payoutMethodSelect').value;
+    withdrawnTotal += avail;
+    orders.forEach(o => {
+      if (o.status === 'Selesai' || o.status === 'Dikirim Truk Ekspedisi') {
+        o.payoutClaimed = true;
+      }
+    });
+    payoutHistory.unshift({
+      id: 'WD-' + String(payoutHistory.length + 1).padStart(2, '0'),
+      amount: avail,
+      method,
+      date: new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' })
+    });
+    saveState();
+    renderSellerDash();
+    showToast(`Dana ${formatRp(avail)} berhasil dicairkan ke ${method}!`);
   }
 
   function renderSellerDash() {
-    const rev = orders.reduce((s, o) => s + o.total, 0);
-    document.getElementById('statRev').textContent = 'Rp ' + (rev / 1000000).toFixed(1) + ' Jt';
+    const avail = getAvailablePayoutAmount();
+    document.getElementById('statAvailablePayout').textContent = formatCompactRp(avail);
+    document.getElementById('statWithdrawn').textContent = formatCompactRp(withdrawnTotal);
     document.getElementById('statOrd').textContent = orders.length;
-    document.getElementById('statProd').textContent = products.length;
+
+    const histBox = document.getElementById('payoutHistoryBox');
+    const histList = document.getElementById('payoutHistoryList');
+    if (payoutHistory.length > 0) {
+      histBox.classList.remove('hidden');
+      histList.innerHTML = payoutHistory.map(h => `
+        <div class="card-box row-between" style="padding:9px 12px;">
+          <div>
+            <strong style="font-size:12px;">${h.id} • ${formatRp(h.amount)}</strong>
+            <div style="font-size:11px; color:var(--muted);">${h.method} • ${h.date}</div>
+          </div>
+          <span class="badge-status st-done">Cair</span>
+        </div>
+      `).join('');
+    } else {
+      histBox.classList.add('hidden');
+    }
 
     document.getElementById('sellerOrderList').innerHTML = orders.map((o, i) => {
-      const stClass = o.status === 'Menunggu Konfirmasi' ? 'st-wait' : (o.status === 'Proses Finishing' ? 'st-proc' : 'st-ship');
       let nextBtn = '';
       if (o.status === 'Menunggu Konfirmasi') {
-        nextBtn = `<button class="btn-sm" style="background:var(--seller-primary);color:#fff;" onclick="advanceOrder(${i}, 'Proses Finishing')">✓ Terima &amp; Proses Finishing</button>`;
+        nextBtn = `<button class="btn-sm" style="background:var(--seller-primary);color:#fff;" onclick="advanceOrder(${i}, 'Proses Finishing')">✓ Proses Finishing</button>`;
       } else if (o.status === 'Proses Finishing') {
         nextBtn = `<button class="btn-sm" style="background:#1864ab;color:#fff;" onclick="advanceOrder(${i}, 'Dikirim Truk Ekspedisi')">🚚 Kirim Ekspedisi</button>`;
+      } else if (o.status === 'Dikirim Truk Ekspedisi') {
+        nextBtn = `<button class="btn-sm" style="background:#087f5b;color:#fff;" onclick="advanceOrder(${i}, 'Selesai')">✓ Konfirmasi Selesai</button>`;
       } else {
-        nextBtn = `<span style="font-size:11.5px; color:#2b8a3e; font-weight:700;">✓ Sudah Dikirim ke Pembeli</span>`;
+        nextBtn = `<span style="font-size:11px; color:#087f5b; font-weight:700;">${o.payoutClaimed ? '💰 Dana Sudah Cair' : '💰 Siap Dicairkan'}</span>`;
       }
 
       return `
         <div class="card-box">
           <div class="row-between" style="margin-bottom:5px;">
             <strong style="font-size:12.5px;">${o.id} • ${o.buyerName}</strong>
-            <span class="badge-status ${stClass}">${o.status}</span>
+            <span class="badge-status ${getStatusBadgeClass(o.status)}">${o.status}</span>
           </div>
+          <div style="font-size:11px; color:var(--seller-primary); font-weight:600; margin-bottom:4px;">📱 WA: ${o.buyerWa || '-'} • 💳 ${o.paymentMethod || '-'}</div>
           <div style="font-size:12.5px; font-weight:600; margin-bottom:3px;">${o.items}</div>
-          <div style="font-size:11.5px; color:var(--muted);">Finishing: ${o.finishing} | ${o.address}</div>
-          <div class="row-between" style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border);">
+          <div style="font-size:11.5px; color:var(--muted);">Ekspedisi: ${o.shippingName || '-'} • Voucher: ${o.voucherCode || 'Tanpa Voucher'}</div>
+          <div class="row-between" style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border); gap:8px;">
             <strong style="color:var(--seller-primary); font-size:13px;">${formatRp(o.total)}</strong>
             <div>${nextBtn}</div>
           </div>
@@ -710,31 +1534,223 @@
 
   function advanceOrder(idx, newStatus) {
     orders[idx].status = newStatus;
+    saveState();
     renderSellerDash();
     showToast('Status pesanan diubah ke: ' + newStatus);
   }
 
+  function addVoucherDiscount() {
+    const code = document.getElementById('newVCode').value.trim().toUpperCase();
+    const discount = parseInt(document.getElementById('newVAmount').value, 10);
+    const minSpend = parseInt(document.getElementById('newVMin').value, 10) || 0;
+
+    if (!code || !discount) {
+      showToast('Isi kode voucher dan nominal diskon!');
+      return;
+    }
+
+    vouchers.push({
+      id: 'v-' + Date.now(),
+      code,
+      discount,
+      minSpend,
+      label: `Potongan ${formatRp(discount)} (Min. belanja ${formatRp(minSpend)})`
+    });
+
+    document.getElementById('newVCode').value = '';
+    document.getElementById('newVAmount').value = '';
+    document.getElementById('newVMin').value = '';
+    saveState();
+    renderSellerVouchersAndShipping();
+    showToast(`Voucher ${code} ditambahkan!`);
+  }
+
+  function removeVoucher(id) {
+    if (vouchers.length <= 1) {
+      showToast('Minimal sisakan 1 opsi voucher.');
+      return;
+    }
+    vouchers = vouchers.filter(v => v.id !== id);
+    saveState();
+    renderSellerVouchersAndShipping();
+    showToast('Voucher dihapus.');
+  }
+
+  function addShippingOption() {
+    const name = document.getElementById('newShipName').value.trim();
+    const cost = parseInt(document.getElementById('newShipCost').value, 10);
+    const eta = document.getElementById('newShipEta').value.trim() || '2-5 Hari';
+
+    if (!name || isNaN(cost)) {
+      showToast('Isi nama ekspedisi dan tarif ongkir!');
+      return;
+    }
+
+    shippingOptions.push({
+      id: 's-' + Date.now(),
+      name,
+      cost: Math.max(0, cost),
+      eta
+    });
+
+    document.getElementById('newShipName').value = '';
+    document.getElementById('newShipCost').value = '';
+    document.getElementById('newShipEta').value = '';
+    saveState();
+    renderSellerVouchersAndShipping();
+    showToast(`Ekspedisi "${name}" ditambahkan!`);
+  }
+
+  function removeShipping(id) {
+    if (shippingOptions.length <= 1) {
+      showToast('Minimal sisakan 1 pilihan ekspedisi.');
+      return;
+    }
+    shippingOptions = shippingOptions.filter(s => s.id !== id);
+    saveState();
+    renderSellerVouchersAndShipping();
+    showToast('Pilihan ekspedisi dihapus.');
+  }
+
+  function renderSellerVouchersAndShipping() {
+    document.getElementById('sellerVoucherList').innerHTML = vouchers.map(v => `
+      <div class="row-between" style="background:#f8f9fa; padding:7px 10px; border-radius:8px; margin-bottom:6px; font-size:12px;">
+        <div>
+          <strong>${v.code}</strong> • ${v.discount > 0 ? 'Diskon ' + formatRp(v.discount) : 'Tanpa Diskon'}
+          <div style="font-size:10.5px; color:var(--muted);">Min. belanja: ${formatRp(v.minSpend)}</div>
+        </div>
+        ${v.id !== 'v-none' ? `<button type="button" class="btn-outline-seller" onclick="removeVoucher('${v.id}')">Hapus</button>` : ''}
+      </div>
+    `).join('');
+
+    document.getElementById('sellerShippingList').innerHTML = shippingOptions.map(s => `
+      <div class="row-between" style="background:#f8f9fa; padding:7px 10px; border-radius:8px; margin-bottom:6px; font-size:12px;">
+        <div>
+          <strong>${s.name}</strong> • ${s.cost === 0 ? 'Gratis' : formatRp(s.cost)}
+          <div style="font-size:10.5px; color:var(--muted);">Estimasi: ${s.eta}</div>
+        </div>
+        <button type="button" class="btn-outline-seller" onclick="removeShipping('${s.id}')">Hapus</button>
+      </div>
+    `).join('');
+  }
+
+  function triggerSellerAvatarUpload() {
+    const inp = document.getElementById('sellerAvatarFileInput');
+    inp.value = '';
+    inp.click();
+  }
+
+  function handleSellerAvatarUpload(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      sellerProfile.avatar = reader.result;
+      saveState();
+      renderSellerProfileUI();
+      showToast('Foto profil penjual berhasil diperbarui!');
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function removeSellerAvatar() {
+    sellerProfile.avatar = '';
+    saveState();
+    renderSellerProfileUI();
+    showToast('Foto profil penjual dihapus.');
+  }
+
+  function saveSellerProfile() {
+    const shopName = document.getElementById('sProfShopName').value.trim();
+    const ownerName = document.getElementById('sProfOwnerName').value.trim();
+    const email = document.getElementById('sProfEmail').value.trim();
+    const whatsapp = document.getElementById('sProfWa').value.trim();
+    const location = document.getElementById('sProfLocation').value.trim();
+    const minOrder = document.getElementById('sProfMinOrder').value.trim();
+    const shipping = document.getElementById('sProfShipping').value.trim();
+    const description = document.getElementById('sProfDesc').value.trim();
+
+    if (!shopName) {
+      showToast('Nama toko/brand tidak boleh kosong!');
+      return;
+    }
+    if (!ownerName) {
+      showToast('Nama pemilik/admin toko tidak boleh kosong!');
+      return;
+    }
+    if (!email || !email.includes('@')) {
+      showToast('Masukkan email akun penjual yang valid!');
+      return;
+    }
+    if (!whatsapp || whatsapp.length < 8) {
+      showToast('Masukkan nomor WhatsApp toko yang aktif!');
+      return;
+    }
+
+    sellerProfile.shopName = shopName;
+    sellerProfile.ownerName = ownerName;
+    sellerProfile.email = email;
+    sellerProfile.whatsapp = whatsapp;
+    sellerProfile.location = location || 'Tahunan, Jepara, Jawa Tengah';
+    sellerProfile.minOrder = minOrder || '3 unit';
+    sellerProfile.shipping = shipping || 'Truk Ekspedisi Jepara';
+    sellerProfile.description = description || 'Sentra produksi mebel kayu jati & mahoni Jepara.';
+
+    saveState();
+    applyBranding();
+    renderSellerProfileUI();
+    showToast('Profil & keterangan toko penjual berhasil disimpan!');
+  }
+
   function renderSellerProducts() {
     document.getElementById('sellerProductList').innerHTML = products.map(p => `
-      <div class="card-box row-between">
-        <div>
-          <strong style="font-size:13px;">${p.emoji} ${p.name}</strong>
-          <div style="font-size:11.5px; color:var(--muted);">${p.cat} • ${formatRp(p.price)}</div>
-        </div>
-        <div style="text-align:right;">
-          <span style="font-size:12px; font-weight:700; color:var(--seller-primary);">Stok: ${p.stock}</span>
-          <div style="margin-top:4px;">
-            <button onclick="restockProduct(${p.id})" style="font-size:11px; padding:3px 8px; border-radius:6px; border:1px solid var(--seller-primary); background:#fff; color:var(--seller-primary); cursor:pointer;">+5 Stok</button>
+      <div class="card-box row-between" style="gap:10px;">
+        <div class="row-between" style="gap:9px; justify-content:flex-start;">
+          <div class="thumb-mini">${renderVisualHtml(p)}</div>
+          <div>
+            <strong style="font-size:13px;">${p.name}</strong>
+            <div style="font-size:11.5px; color:var(--muted);">${p.cat} • ${formatRp(p.price)}</div>
+            <div style="font-size:11px; color:var(--seller-primary); font-weight:700; margin-top:2px;">Stok: ${p.stock} unit</div>
           </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:5px; align-items:flex-end;">
+          <button type="button" class="btn-outline-seller" onclick="triggerQuickPhotoReplace(${p.id})">📷 Upload Foto</button>
+          <button type="button" class="btn-outline-seller" onclick="restockProduct(${p.id})">+5 Stok</button>
         </div>
       </div>
     `).join('');
+  }
+
+  function triggerQuickPhotoReplace(id) {
+    replacingProductId = id;
+    const inp = document.getElementById('quickReplaceFileInput');
+    inp.value = '';
+    inp.click();
+  }
+
+  function handleQuickReplaceFile(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file || replacingProductId === null) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const p = products.find(x => x.id === replacingProductId);
+      if (p) {
+        p.photo = reader.result;
+        saveState();
+        applyBranding();
+        renderSellerProducts();
+        showToast(`Foto katalog "${p.name}" diperbarui!`);
+      }
+      replacingProductId = null;
+    };
+    reader.readAsDataURL(file);
   }
 
   function restockProduct(id) {
     const p = products.find(x => x.id === id);
     if (p) {
       p.stock += 5;
+      saveState();
       renderSellerProducts();
       showToast('Stok ' + p.name + ' ditambah +5 unit');
     }
@@ -745,29 +1761,84 @@
     const cat = document.getElementById('newPCat').value;
     const price = parseInt(document.getElementById('newPPrice').value, 10);
     const stock = parseInt(document.getElementById('newPStock').value, 10);
+    const customDesc = document.getElementById('newPDesc').value.trim();
+    const fileInput = document.getElementById('newPPhotoFile');
+    const file = fileInput.files && fileInput.files[0];
 
     if (!name || !price || !stock) {
       showToast('Lengkapi nama, harga, dan stok produk!');
       return;
     }
 
-    const emojiMap = { 'Kursi Tamu': '🛋️', 'Meja Makan': '🍽️', 'Lemari': '🚪', 'Dipan': '🛏️' };
-    products.unshift({
-      id: Date.now(),
-      name,
-      cat,
-      price,
-      stock,
-      emoji: emojiMap[cat] || '🪑',
-      desc: 'Produk mebel jati berkualitas ekspor langsung dari pengrajin Jepara.'
-    });
+    const createProduct = (photoUrl) => {
+      const emojiMap = { 'Kursi Tamu': '🛋️', 'Meja Makan': '🍽️', 'Lemari': '🚪', 'Dipan': '🛏️' };
+      products.unshift({
+        id: Date.now(),
+        name,
+        cat,
+        price,
+        stock,
+        emoji: emojiMap[cat] || '🪑',
+        photo: photoUrl || '',
+        desc: customDesc || 'Produk mebel jati berkualitas ekspor langsung dari pengrajin Jepara.'
+      });
 
-    document.getElementById('newPName').value = '';
-    document.getElementById('newPPrice').value = '';
-    document.getElementById('newPStock').value = '';
-    renderSellerProducts();
-    showToast('Produk baru berhasil ditambahkan ke katalog!');
+      document.getElementById('newPName').value = '';
+      document.getElementById('newPPrice').value = '';
+      document.getElementById('newPStock').value = '';
+      document.getElementById('newPDesc').value = '';
+      fileInput.value = '';
+      saveState();
+      applyBranding();
+      renderSellerProducts();
+      showToast('Produk & foto katalog berhasil ditambahkan!');
+    };
+
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = () => createProduct(reader.result);
+      reader.readAsDataURL(file);
+    } else {
+      createProduct('');
+    }
   }
+
+  function handleLogoUpload(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      brandLogoData = reader.result;
+      saveState();
+      applyBranding();
+      showToast('Logo brand berhasil diperbarui!');
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function resetDemoData() {
+    localStorage.removeItem(STORAGE_KEY);
+    brandLogoData = '';
+    buyerProfile = { ...DEFAULT_BUYER_PROFILE };
+    sellerProfile = { ...DEFAULT_SELLER_PROFILE };
+    products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+    vouchers = JSON.parse(JSON.stringify(DEFAULT_VOUCHERS));
+    shippingOptions = JSON.parse(JSON.stringify(DEFAULT_SHIPPING));
+    cart = [{ productId: 5, qty: 4 }];
+    orders = JSON.parse(JSON.stringify(DEFAULT_ORDERS));
+    withdrawnTotal = 0;
+    payoutHistory = [];
+    applyBranding();
+    renderSellerProducts();
+    renderSellerVouchersAndShipping();
+    renderSellerProfileUI();
+    renderSellerDash();
+    updateCartBadge();
+    showToast('Semua data dikembalikan ke pengaturan awal.');
+  }
+
+  loadState();
+  applyBranding();
 </script>
 </body>
 </html>

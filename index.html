@@ -29,7 +29,10 @@
       <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-600">
         <button onclick="switchView('landing')" class="hover:text-amber-800 transition">Beranda</button>
         <button onclick="switchView('buyer')" class="hover:text-amber-800 transition">Katalog Pembeli</button>
-        <button onclick="switchView('seller')" class="hover:text-amber-800 transition">Dashboard Penjual</button>
+        <button onclick="switchView('seller')" class="hover:text-amber-800 transition flex items-center gap-1.5">
+          Dashboard Penjual
+          <span id="nav-seller-badge" class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-amber-800 text-white">2</span>
+        </button>
       </nav>
 
       <div class="flex items-center gap-2.5" id="nav-auth-area">
@@ -67,8 +70,8 @@
           <p class="text-sm text-stone-600 leading-relaxed">Gunakan kode voucher potongan harga grosir dan pilih ekspedisi truk kargo khusus mebel ke seluruh Indonesia.</p>
         </div>
         <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
-          <h3 class="font-bold text-lg text-stone-900 mb-2">Pencairan Dana Penjual Cepat</h3>
-          <p class="text-sm text-stone-600 leading-relaxed">Penjual dapat mengunggah katalog stok grosir dan menarik saldo penjualan langsung ke rekening bank terdaftar.</p>
+          <h3 class="font-bold text-lg text-stone-900 mb-2">Pantau Produksi & Pencairan Cepat</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">Kelola tahapan pengerjaan kayu, proses finishing, pengiriman kargo, hingga pencairan saldo ke rekening bank.</p>
         </div>
       </div>
     </section>
@@ -101,6 +104,17 @@
 
   <!-- VIEW 3: SELLER PORTAL -->
   <section id="view-seller" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 pb-4 border-b border-stone-200">
+      <div>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-stone-900" id="seller-header-store">Workshop Kayu Jepara Jaya</h2>
+        <p class="text-xs text-stone-500 mt-0.5" id="seller-header-location">Lokasi Gudang: Mlonggo, Jepara, Jawa Tengah</p>
+      </div>
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 w-fit">
+        <span class="w-2 h-2 rounded-full bg-emerald-600"></span> Toko Aktif Menerima Order
+      </span>
+    </div>
+
+    <!-- BARIS 1: Saldo & Form Unggah Katalog -->
     <div class="grid lg:grid-cols-3 gap-8">
       <!-- Saldo & Pencairan -->
       <div class="lg:col-span-1 space-y-6">
@@ -119,7 +133,7 @@
 
       <!-- Form Unggah Katalog -->
       <div class="lg:col-span-2 bg-white p-6 sm:p-8 rounded-2xl border border-stone-200 shadow-sm">
-        <h2 class="font-display text-2xl font-bold text-stone-900 mb-1">Unggah Produk Grosir Baru</h2>
+        <h3 class="font-display text-2xl font-bold text-stone-900 mb-1">Unggah Produk Grosir Baru</h3>
         <p class="text-sm text-stone-600 mb-6">Tambahkan stok mebel kayu, sofa, bantal, atau rak ke etalase pembeli.</p>
         <form onsubmit="addProduct(event)" class="grid sm:grid-cols-2 gap-4">
           <div class="sm:col-span-2">
@@ -153,6 +167,63 @@
           <div class="sm:col-span-2">
             <button type="submit" class="px-6 py-2.5 rounded-lg bg-amber-800 text-white font-semibold text-sm hover:bg-amber-900 transition">Publikasikan ke Katalog</button>
           </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- BARIS 2: NOTIFIKASI & PESANAN MASUK + PENGATURAN PENJUAL -->
+    <div class="grid lg:grid-cols-3 gap-8 mt-8">
+      <!-- Daftar Notifikasi & Pesanan Masuk -->
+      <div class="lg:col-span-2 bg-white p-6 sm:p-8 rounded-2xl border border-stone-200 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+          <div>
+            <h3 class="font-display text-xl font-bold text-stone-900">Pesanan Masuk & Notifikasi</h3>
+            <p class="text-xs text-stone-500 mt-0.5">Kelola progres produksi: Konfirmasi &rarr; Sedang Dikerjakan &rarr; Sedang Finishing &rarr; Dikirim Kargo.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="notif-badge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-900">2 Baru</span>
+            <button onclick="markAllRead()" class="text-xs font-semibold text-amber-800 hover:underline">Tandai Dibaca</button>
+          </div>
+        </div>
+
+        <div id="seller-notifications" class="space-y-2.5 mb-6 text-xs"></div>
+
+        <h4 class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">Daftar Pesanan Grosir & Status Produksi</h4>
+        <div id="seller-orders" class="space-y-3 text-sm"></div>
+      </div>
+
+      <!-- Pengaturan Penjual -->
+      <div class="lg:col-span-1 bg-white p-6 rounded-2xl border border-stone-200 shadow-sm h-fit">
+        <h3 class="font-display text-xl font-bold text-stone-900 mb-1">Pengaturan Penjual</h3>
+        <p class="text-xs text-stone-500 mb-4">Atur preferensi notifikasi dan operasional workshop.</p>
+
+        <form onsubmit="saveSellerSettings(event)" class="space-y-4 text-sm">
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Nama Toko / Workshop</label>
+            <input type="text" id="set-store-name" value="Workshop Kayu Jepara Jaya" class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Lokasi Gudang / Pickup</label>
+            <input type="text" id="set-warehouse" value="Mlonggo, Jepara, Jawa Tengah" class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm" />
+          </div>
+
+          <div class="space-y-2.5 pt-3 border-t border-stone-100 text-xs">
+            <p class="font-semibold text-stone-700">Preferensi Notifikasi & Otomasi</p>
+            <label class="flex items-center justify-between gap-2 cursor-pointer">
+              <span class="text-stone-600">Notifikasi pesanan masuk & update progres</span>
+              <input type="checkbox" id="notif-order" checked class="rounded border-stone-300 text-amber-800 accent-amber-800" />
+            </label>
+            <label class="flex items-center justify-between gap-2 cursor-pointer">
+              <span class="text-stone-600">Alert status pencairan dana</span>
+              <input type="checkbox" id="notif-withdraw" checked class="rounded border-stone-300 text-amber-800 accent-amber-800" />
+            </label>
+            <label class="flex items-center justify-between gap-2 cursor-pointer">
+              <span class="text-stone-600">Langsung "Sedang Dikerjakan" saat order masuk</span>
+              <input type="checkbox" id="auto-confirm-order" class="rounded border-stone-300 text-amber-800 accent-amber-800" />
+            </label>
+          </div>
+
+          <button type="submit" class="w-full py-2.5 rounded-lg bg-stone-900 text-white font-semibold text-sm hover:bg-stone-800 transition">Simpan Pengaturan</button>
         </form>
       </div>
     </div>
@@ -274,12 +345,24 @@
     let sellerBalance = 18500000;
     let activeCategory = 'Semua';
 
+    let sellerOrders = [
+      { id: 'ORD-1041', buyer: 'Toko Mebel Sejahtera', summary: '4x Kursi Makan Kayu Jati Solid', total: 3650000, status: 'Menunggu Konfirmasi' },
+      { id: 'ORD-1042', buyer: 'CV Graha Interior', summary: '2x Sofa Ruang Tamu 3 Seater Scandinavian', total: 6650000, status: 'Sedang Dikerjakan' },
+      { id: 'ORD-1043', buyer: 'Galeri Furnitur Bandung', summary: '5x Rak Buku & Pajangan Kayu Pinus', total: 3500000, status: 'Sedang Finishing' }
+    ];
+
+    let sellerNotifications = [
+      { id: 1, text: 'Pesanan baru #ORD-1041 dari Toko Mebel Sejahtera masuk.', unread: true },
+      { id: 2, text: 'Pesanan #ORD-1043 kini berstatus "Sedang Finishing" (amplas & melamine).', unread: true }
+    ];
+
     const formatRp = (n) => 'Rp ' + n.toLocaleString('id-ID');
 
     function switchView(view) {
       ['landing', 'buyer', 'seller'].forEach(v => document.getElementById('view-' + v).classList.add('hidden'));
       document.getElementById('view-' + view).classList.remove('hidden');
       if (view === 'buyer') renderProducts();
+      if (view === 'seller') renderSellerPanel();
     }
 
     function enterRole(role) {
@@ -383,7 +466,34 @@
 
     function checkoutOrder() {
       if (!cart.length) return alert('Keranjang masih kosong.');
-      alert('Pesanan grosir berhasil dibuat! Silakan selesaikan pembayaran sesuai instruksi.');
+
+      const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const disc = Math.round(sub * discountRate);
+      const ship = parseInt(document.getElementById('shipping-select').value, 10);
+      const total = sub - disc + ship;
+      const buyerName = document.getElementById('prof-name')?.value || 'Pembeli Grosir';
+      const summary = cart.map(i => `${i.qty}x ${i.name}`).join(', ');
+      const newId = 'ORD-' + Math.floor(1050 + Math.random() * 890);
+      const autoWork = document.getElementById('auto-confirm-order')?.checked;
+
+      sellerOrders.unshift({
+        id: newId,
+        buyer: buyerName,
+        summary,
+        total,
+        status: autoWork ? 'Sedang Dikerjakan' : 'Menunggu Konfirmasi'
+      });
+
+      if (document.getElementById('notif-order')?.checked !== false) {
+        sellerNotifications.unshift({
+          id: Date.now(),
+          text: `Pesanan baru #${newId} dari ${buyerName} (${formatRp(total)}) masuk.`,
+          unread: true
+        });
+      }
+
+      updateNotifBadges();
+      alert('Pesanan grosir berhasil dibuat! Notifikasi telah dikirim ke Dashboard Penjual.');
       cart = [];
       document.getElementById('cart-count').textContent = '0';
       closeModal('cart-modal');
@@ -408,11 +518,113 @@
     function withdrawFunds(e) {
       e.preventDefault();
       const amount = parseInt(document.getElementById('withdraw-amount').value, 10);
+      const bank = document.getElementById('bank-name').value;
       if (amount > sellerBalance || amount <= 0) return alert('Nominal pencairan tidak valid atau melebihi saldo.');
       sellerBalance -= amount;
       document.getElementById('seller-balance').textContent = formatRp(sellerBalance);
+
+      if (document.getElementById('notif-withdraw')?.checked) {
+        sellerNotifications.unshift({
+          id: Date.now(),
+          text: `Pencairan dana sebesar ${formatRp(amount)} ke rekening ${bank} sedang diproses.`,
+          unread: true
+        });
+        renderSellerPanel();
+      }
+
       e.target.reset();
       alert('Permintaan pencairan dana berhasil diproses ke rekening tujuan.');
+    }
+
+    function updateNotifBadges() {
+      const unreadCount = sellerNotifications.filter(n => n.unread).length;
+      const badge = document.getElementById('notif-badge');
+      const navBadge = document.getElementById('nav-seller-badge');
+      if (badge) badge.textContent = unreadCount > 0 ? `${unreadCount} Baru` : 'Semua Dibaca';
+      if (navBadge) {
+        navBadge.textContent = unreadCount;
+        navBadge.classList.toggle('hidden', unreadCount === 0);
+      }
+    }
+
+    function renderSellerPanel() {
+      updateNotifBadges();
+
+      document.getElementById('seller-notifications').innerHTML = sellerNotifications.map(n => `
+        <div class="p-3 rounded-xl border ${n.unread ? 'bg-amber-50/70 border-amber-200' : 'bg-stone-50 border-stone-200'} flex items-center justify-between gap-2">
+          <span class="text-stone-700">${n.text}</span>
+          ${n.unread ? '<span class="px-2 py-0.5 rounded bg-amber-800 text-white text-[10px] font-semibold shrink-0">Baru</span>' : ''}
+        </div>
+      `).join('');
+
+      document.getElementById('seller-orders').innerHTML = sellerOrders.map(o => {
+        let actionButtons = '';
+        if (o.status === 'Menunggu Konfirmasi') {
+          actionButtons = `<button onclick="updateOrderStatus('${o.id}', 'Sedang Dikerjakan')" class="px-3 py-1.5 rounded-lg bg-amber-800 text-white text-xs font-semibold hover:bg-amber-900">Mulai Kerjakan</button>`;
+        } else if (o.status === 'Sedang Dikerjakan') {
+          actionButtons = `<button onclick="updateOrderStatus('${o.id}', 'Sedang Finishing')" class="px-3 py-1.5 rounded-lg bg-amber-700 text-white text-xs font-semibold hover:bg-amber-800">Masuk Finishing</button>`;
+        } else if (o.status === 'Sedang Finishing') {
+          actionButtons = `<button onclick="updateOrderStatus('${o.id}', 'Dikirim Kargo')" class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800">Kirim Pesanan</button>`;
+        }
+
+        const badgeStyle = o.status === 'Dikirim Kargo'
+          ? 'bg-emerald-100 text-emerald-800'
+          : o.status === 'Sedang Finishing'
+          ? 'bg-amber-100 text-amber-900'
+          : o.status === 'Sedang Dikerjakan'
+          ? 'bg-blue-100 text-blue-800'
+          : 'bg-stone-100 text-stone-700';
+
+        return `
+          <div class="p-4 rounded-xl border border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-stone-900">${o.id}</span>
+                <span class="px-2 py-0.5 rounded-full text-xs font-medium ${badgeStyle}">${o.status}</span>
+              </div>
+              <p class="text-xs text-stone-600 mt-1">${o.buyer} — ${o.summary}</p>
+              <p class="text-xs font-semibold text-stone-900 mt-1">${formatRp(o.total)}</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <select onchange="updateOrderStatus('${o.id}', this.value)" class="px-2.5 py-1.5 rounded-lg border border-stone-300 text-xs bg-white text-stone-700">
+                <option value="Menunggu Konfirmasi" ${o.status === 'Menunggu Konfirmasi' ? 'selected' : ''}>Menunggu Konfirmasi</option>
+                <option value="Sedang Dikerjakan" ${o.status === 'Sedang Dikerjakan' ? 'selected' : ''}>Sedang Dikerjakan</option>
+                <option value="Sedang Finishing" ${o.status === 'Sedang Finishing' ? 'selected' : ''}>Sedang Finishing</option>
+                <option value="Dikirim Kargo" ${o.status === 'Dikirim Kargo' ? 'selected' : ''}>Dikirim Kargo</option>
+              </select>
+              ${actionButtons}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateOrderStatus(orderId, nextStatus) {
+      const order = sellerOrders.find(o => o.id === orderId);
+      if (!order) return;
+      order.status = nextStatus;
+      if (document.getElementById('notif-order')?.checked) {
+        sellerNotifications.unshift({
+          id: Date.now(),
+          text: `Pesanan #${orderId} kini berstatus "${nextStatus}".`,
+          unread: true
+        });
+      }
+      renderSellerPanel();
+    }
+
+    function markAllRead() {
+      sellerNotifications.forEach(n => n.unread = false);
+      renderSellerPanel();
+    }
+
+    function saveSellerSettings(e) {
+      e.preventDefault();
+      const storeName = document.getElementById('set-store-name').value;
+      const warehouse = document.getElementById('set-warehouse').value;
+      document.getElementById('seller-header-store').textContent = storeName;
+      document.getElementById('seller-header-location').textContent = 'Lokasi Gudang: ' + warehouse;
+      alert(`Pengaturan toko "${storeName}" berhasil disimpan.`);
     }
 
     function openProfileModal() { document.getElementById('profile-modal').classList.remove('hidden'); }
